@@ -609,8 +609,9 @@ function pass(g){
   if (f.noFree && pr !== "free" && g.price && g.price.now === 0) return false;  // 「無料」を選んだときは効かせない（ボタンも隠れる）
   if (f.hasCm && !CMN[g.id]) return false;
   if (f.leaving && !leaveDate(g)) return false;
-  if (f.coming && !(g.gn && Object.keys(g.gn).length)) return false;
-  if (gp.length && !gp.some(x => g.gp.includes(x))) return false;
+  // 近日追加：プランを選んでいればそのプランへの追加予定、選んでいなければゲームパス（Essential〜PC Game Pass）への追加予定だけ。EA Play・Ubisoft+ はプランを選んだときだけ
+  if (f.coming && !Object.keys(g.gn || {}).some(x => gp.length ? gp.includes(x) : GAMEPASS.includes(x))) return false;
+  if (!f.coming && gp.length && !gp.some(x => g.gp.includes(x))) return false;
   if (pl.length && !pl.every(x => g.pl.includes(x))) return false;
   if (genres.length && !genres.includes(g.cat)) return false;
   if (pr !== "all"){
@@ -712,6 +713,7 @@ const PREVIEW = /game preview|ゲーム ?プレビュー/i;
 // 発売中・発売予定の判定（CLAUDE.md「発売中・発売予定の分け方」の順番どおり。scripts/build.py の is_released と同じ）
 // 日付と時刻は、ページを開いた瞬間の日本時間で比べる（サイトを作った日時は使わない）
 const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 const released1 = g => g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
   : (g.d && g.d >= APP_WAIT) ? false
   : (g.gp.length > 0 || !!g.rc || !!(g.pr && g.pr[0] > 0) || PREVIEW.test(g.t) || !/^9/.test(g.id) || !!g.rs || g.pl.includes("XCloud") || !!g.big);
