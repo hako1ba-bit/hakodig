@@ -1,5 +1,9 @@
 [
  {
+  "at": "2026-11-30 11:34",
+  "text": "新しい作品を2本追加"
+ },
+ {
   "at": "2026-11-30 07:02",
   "text": "Play Anywhere 対応になった作品 5本：Descenders Next (ゲーム プレビュー)、Phasmophobia (ゲーム プレビュー)、Warhammer 40,000: Dark Heresy、Escape Academy 2: Back 2 School、Baldur's Gate and Baldur's Gate II: Enhanced Editions"
  },
@@ -260,10 +264,5 @@
   "at": "2026-11-18 08:00",
   "kind": "feature",
   "text": "「最新のアップデート」を表示"
- },
- {
-  "at": "2026-11-18 07:01",
-  "kind": "data",
-  "text": "セール開始 3本"
  }
 ]
