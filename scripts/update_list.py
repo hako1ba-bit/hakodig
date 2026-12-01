@@ -26,6 +26,7 @@ def compact(p):
     d, rt = jst_release(p.get("releaseDate"))
     # passMetadata には過去の参加履歴も残っている。外れた日（exitDateUTC）が過ぎたプランは除き、未来なら終了予定日として残す
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    gt = None
     gp, gx, gn = {PASS[k] for k in p.get("includedWithPassesProductIds") or [] if k in PASS}, {}, {}
     ge = []  # ゲームパスなどに入った日
     jst = lambda x: (datetime.datetime.fromisoformat(x.replace("Z", "+00:00")) + datetime.timedelta(hours=9)).date().isoformat()
@@ -35,6 +36,8 @@ def compact(p):
         en = (m or {}).get("entryDateUTC") or ""
         if en > now:  # これから追加される（近日追加）
             gn[PASS[k]] = jst(en)
+            jt = (datetime.datetime.fromisoformat(en.replace("Z", "+00:00")) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
+            gt = min(gt or jt, jt)  # いちばん早い追加日時（日本時間）。ストアに発売日がない作品は、これを発売日として表示する
             gp.discard(PASS[k])
             continue
         ex = (m or {}).get("exitDateUTC") or ""
@@ -47,7 +50,7 @@ def compact(p):
             gx[PASS[k]] = jst(ex)
     return {"id": p["productId"], "t": p.get("title") or "", "pub": (p.get("publisherName") or "").strip(),
             "cat": (p.get("categories") or [""])[0], "d": d, **({"rt": rt} if rt else {}), "pl": p.get("availableOn") or [],
-            "gp": sorted(gp, key=ORDER.index), "pr": pr, "img": img, "rc": p.get("ratingCount") or 0, **({"gx": gx} if gx else {}), **({"gn": gn} if gn else {}),
+            "gp": sorted(gp, key=ORDER.index), "pr": pr, "img": img, "rc": p.get("ratingCount") or 0, **({"gx": gx} if gx else {}), **({"gn": gn} if gn else {}), **({"gt": gt} if gn and gt else {}),
             **({"ge": min(ge)} if ge else {}),
             **({"big": 1} if (p.get("maxInstallSize") or 0) >= 1_000_000_000 else {})}
 

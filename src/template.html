@@ -715,6 +715,7 @@ const PREVIEW = /game preview|ゲーム ?プレビュー/i;
 const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
 const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 const released1 = g => g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
+  : g.gd ? g.gp.length > 0
   : (g.d && g.d >= APP_WAIT) ? false
   : (g.gp.length > 0 || !!g.rc || !!(g.pr && g.pr[0] > 0) || PREVIEW.test(g.t) || !/^9/.test(g.id) || !!g.rs || g.pl.includes("XCloud") || !!g.big);
 // まとめたカードは、ストアに発売日がある版があればその版で判断し、なければどれか1つの版が発売中なら発売中

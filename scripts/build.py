@@ -149,6 +149,11 @@ for gid, r in cat.items():
             gn.setdefault(k, d)
     if gn:
         g["gn"] = gn  # ゲームパスに近日追加
+        # ストアに発売日がなく、ゲームパスへの追加日だけ決まっている作品（ゲームパス版の商品など）は、追加日時を発売日として扱う
+        if not g["d"]:
+            g["d"], g["gd"] = min(gn.values()), 1
+            if (r.get("gt") or "")[:10] == g["d"]:
+                g["rt"] = r["gt"][11:16]
     if r.get("rc"):
         g["rc"] = 1  # ストアに評価がある（発売済みの目印）
     if gid in force_rel:
@@ -187,6 +192,8 @@ def is_released(g):
     if g.get("sd"):  # ストアに発売日がある → その日時（日本時間）を過ぎ、価格（無料を含む）かゲームパスがあれば発売中
         due = g["d"] < T or (g["d"] == T and (g.get("rt") or "00:00") <= NOW_HM)
         return due and (g["d"] < APP_WAIT or g.get("pr") is not None or bool(g["gp"]))  # 最近の作品は価格が入るまで発売予定
+    if g.get("gd"):  # ゲームパスの追加日を発売日にしている作品は、ゲームパスに入ったら発売中
+        return bool(g["gp"])
     if g["d"] and g["d"] >= APP_WAIT:  # ストアに日付がなく、アプリ・手動の日付がある（過ぎて30日以内も）→ ストアに日付が入るまで発売予定
         return False
     # ストアに日付がない作品（古い作品・販売終了など）は、発売済みの目印があれば発売中
