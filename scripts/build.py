@@ -21,6 +21,7 @@ NOW_HM = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hour
 # Xboxアプリと同じデータベースから補った発売日（update_dates.py）。これからの日付だけ使う
 # （過去の日付は、販売が止まった作品を「発売中」に移してしまうおそれがあるので使わない）
 APP_WAIT = today(-30)  # アプリ側の日付を過ぎても、ストアに発売日が入るまで発売予定にしておく期間
+app_times = load_json("app_times.json", {})  # アプリ側の発売日時（日本時間 "YYYY-MM-DD HH:MM"）
 rel_dates = {k: v for k, v in load_json("release_dates.json", {}).items() if v >= APP_WAIT}
 
 # ---------- 英語タイトルのカタカナ読み ----------
@@ -107,6 +108,8 @@ for gid, r in cat.items():
         rt = r.get("rt") if r.get("d") else dt.get("rt")  # ストアの発売時刻（日本時間）
         if rt:
             g["rt"] = rt  # 発売時刻（日本時間）。この時刻を過ぎるまでは発売中にしない
+    elif g["d"] and (app_times.get(gid) or "")[:10] == g["d"]:
+        g["rt"] = app_times[gid][11:16]  # アプリ側の発売時刻（表示だけ。発売中にする判定には使わない）
     if gid in dlc and dlc[gid]["items"]:
         g["dl"] = len(dlc[gid]["items"])  # DLCの数（中身はカードで押したときに dlc/ID.json を読む）
     if r.get("ge") and r.get("gp"):
