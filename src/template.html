@@ -73,6 +73,7 @@ legend{font-family:var(--f-display);font-weight:700;font-size:13px;margin-bottom
 .row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:start;font:inherit;color:inherit;text-align:left}
 .row:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:6px}
 .row .title,.row .pub{display:block}
+.gu{margin:0;font-size:12px;line-height:1.6;color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
 .detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
 .desc{margin:0;font-size:13.5px;line-height:1.85;max-width:68ch}
 .more{color:var(--muted);font-size:12px}
@@ -683,6 +684,7 @@ function card(g){
     ? g.versions.map((v, i) => `<a class="btn ${i ? "alt" : ""}" href="${store(v.id)}" target="_blank" rel="noopener">${v.label}版${vprice(v)}をストアで見る</a>`).join("")
     : `<a class="btn" href="${store(g.id)}" target="_blank" rel="noopener">公式ストアで見る</a>`;
   const detail = open ? `<div class="detail" id="detail-${g.id}">
+      ${g.versions.some(v => v.raw.gu) ? `<p class="gu">※ストアのデータではゲームパスへの追加予定が入っていますが、まだ公式発表（Xbox Wire）で確認できていない情報です。参考程度にご覧ください。</p>` : ""}
       ${descHtml(g)}
       ${g.lo ? `<p class="lo">ハコディグ記録上の最安値：<b>${yen(g.lo[0])}</b>（${g.lo[1].replace(/-/g, "/")}）</p>` : ""}
       <div class="links">${links}</div>
@@ -800,6 +802,7 @@ function render(){
   const groups = [
     ["発売日・価格", [["date", v === "sale" ? "セール開始が新しい順" : v === "demo" ? "配信日順" : "発売日順"], ["priceAsc", "価格の安い順"], ["priceDesc", "価格の高い順"]]],
     ["セール", [["discount", "割引率の高い順"], ...(v === "sale" ? [["saleEnd", "セール終了が近い順"]] : [])]],
+    ...($("#f-coming").checked ? [["ゲームパス近日追加", [["gpSoon", "配信予定日が近い順"]]]] : []),
     ...(gpSel ? [["ゲームパス", [["gpNew", "ゲームパス新着順"], ["leaving", "ゲームパス終了が近い順"]]]] : []),
     ["コメント", [["cmNew", "コメントが新しい順"]]],
     ...(ME.user && (v === "fav" || FAVONLY) ? [["お気に入り", [["favNew", "お気に入りに追加した順"]]]] : [])];
@@ -819,6 +822,10 @@ function render(){
     : v === "upcoming" ? (a.d||"9999").localeCompare(b.d||"9999")
     : (b.d||"0000").localeCompare(a.d||"0000") || (!a.d && !b.d ? released(b) - released(a) : 0)  // 日付なしは「記載なし（発売済み）」→「未定」の順
       || (b.fs || "").localeCompare(a.fs || "");  // 同じ日付なら、あとからハコディグに載ったものを上に
+  // 近日追加の配信予定日時（選んだプラン、選んでいなければゲームパスのプランで、いちばん早いもの。時刻がわかれば時刻も）
+  const soonKey = g => { let k = "9999"; for (const v of g.versions){ const r = v.raw; for (const [p, d] of Object.entries(r.gn || {})){
+      if (!(SEL.gp.size ? SEL.gp.has(p) : GAMEPASS.includes(p))) continue;
+      const t = d + " " + (r.gt && r.gt.slice(0, 10) === d ? r.gt.slice(11) : "99:99"); if (t < k) k = t; } } return k; };
   const pv = (g, none) => g.price ? g.price.now : none;
   if (sort === "priceAsc") pool.sort((a,b) => pv(a, Infinity) - pv(b, Infinity) || byDate(a,b));
   else if (sort === "priceDesc") pool.sort((a,b) => pv(b, -1) - pv(a, -1) || byDate(a,b));
@@ -830,6 +837,7 @@ function render(){
   }
   else if (sort === "cmNew") pool.sort((a,b) => (CMT[b.id] || "").localeCompare(CMT[a.id] || "") || byDate(a,b));
   else if (sort === "saleEnd") pool.sort(byEnd);
+  else if (sort === "gpSoon") pool.sort((a,b) => soonKey(a).localeCompare(soonKey(b)) || byDate(a,b));
   else if (sort === "gpNew") pool.sort((a,b) => (b.ge || "").localeCompare(a.ge || "") || byDate(a,b));
   else if (sort === "leaving") pool.sort((a,b) => (leaveDate(a) || "9999").localeCompare(leaveDate(b) || "9999") || byDate(a,b));
   else pool.sort(byDate);

@@ -1,0 +1,20 @@
+{
+ "_説明": "公式発表（Xbox Wire・Xbox Games Showcase など）で確認したゲームパス追加予定。ここにない作品にストアの近日追加（gn）が付いていたら、カードを開いたときに「公式発表前」の注釈を出す（build.py の gu）。発表を照らし合わせるときは日本語・カタカナのタイトルでも探す。",
+ "ids": {
+  "9NJJVQZ3BVPX": "Xbox Wire 2026-12-01 クラッシュアウトクルー",
+  "9NVV0M74W05C": "Xbox Wire 2026-12-01 inKONBINI",
+  "9P8RMKXRML7D": "Xbox Wire 2026-12-01 The Outer Worlds 2",
+  "9NL8MF491NRZ": "Xbox Wire 2026-12-01 フリースタイルフットボール2",
+  "9NB9DVK9HXVF": "Xbox Wire 2026-12-01 A Game About Digging A Hole Together",
+  "9NH5JM5SM6Z9": "Xbox Wire 2026-12-01 グリンチ2",
+  "9MVJTC8JZ348": "Xbox Wire 2026-12-01 The Precinct",
+  "9MWQ4NQ5WX37": "Xbox Wire 2026-12-01 Doki Doki Literature Club Plus!",
+  "9PLBH9J0XGR8": "Xbox Wire 2026-12-01 Luna Abyss",
+  "9N17PD34G54M": "Xbox Wire 2026-12-01 Echo Generation 2",
+  "9NW6JK0ZC9J6": "デイワン発表（gamescom 2025）Tropico 7",
+  "9NVSNWWJCJZV": "デイワン発表（gamescom 2025）Tropico 7 (PC)",
+  "9P8XK6X57GBF": "デイワン発表（Xbox Partner Preview 2026-03）STRANGER THAN HEAVEN",
+  "9N40DK5N4LD4": "デイワン発表 ペルソナ４ リバイバル",
+  "9PMN4DGRT1LN": "デイワン発表 Fable"
+ }
+}

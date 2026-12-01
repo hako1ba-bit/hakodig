@@ -21,6 +21,8 @@ NOW_HM = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hour
 # Xboxアプリと同じデータベースから補った発売日（update_dates.py）。これからの日付だけ使う
 # （過去の日付は、販売が止まった作品を「発売中」に移してしまうおそれがあるので使わない）
 APP_WAIT = today(-30)  # アプリ側の日付を過ぎても、ストアに発売日が入るまで発売予定にしておく期間
+gp_announced = load_json("gp_announced.json", {}).get("ids", {})  # 公式発表で確認したゲームパス追加予定
+GAMEPASS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
 app_times = load_json("app_times.json", {})  # アプリ側の発売日時（日本時間 "YYYY-MM-DD HH:MM"）
 rel_dates = {k: v for k, v in load_json("release_dates.json", {}).items() if v >= APP_WAIT}
 
@@ -149,6 +151,10 @@ for gid, r in cat.items():
             gn.setdefault(k, d)
     if gn:
         g["gn"] = gn  # ゲームパスに近日追加
+        if r.get("gt"):
+            g["gt"] = r["gt"]  # いちばん早い追加日時（日本時間）。近日追加の並べ替えに使う
+        if gid not in gp_announced and any(k in GAMEPASS for k in gn):
+            g["gu"] = 1  # 公式発表で確認できていないゲームパス追加予定（カードに注釈を出す）
         # ストアに発売日がなく、ゲームパスへの追加日だけ決まっている作品（ゲームパス版の商品など）は、追加日時を発売日として扱う
         if not g["d"]:
             g["d"], g["gd"] = min(gn.values()), 1
