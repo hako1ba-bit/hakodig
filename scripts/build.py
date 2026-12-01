@@ -140,7 +140,7 @@ for gid, r in cat.items():
         gx.setdefault(k, "soon")
     if gx:
         g["gx"] = gx
-    gn = {k: v for k, v in (r.get("gn") or {}).items() if T < v <= today(60)}
+    gn = {k: v for k, v in (r.get("gn") or {}).items() if T <= v <= today(60)}  # 追加日の当日も出す（追加は夜のことが多く、ストアに反映されるまで「12/1〜」のまま）
     for k, d in (GP_MANUAL.get("add", {}).get(gid) or {}).items():  # 発表済みでストアに未反映の追加予定
         if T < d and k not in (r.get("gp") or []):
             gn.setdefault(k, d)
