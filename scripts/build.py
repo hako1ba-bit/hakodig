@@ -23,6 +23,7 @@ NOW_HM = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hour
 APP_WAIT = today(-30)  # アプリ側の日付を過ぎても、ストアに発売日が入るまで発売予定にしておく期間
 gp_announced = load_json("gp_announced.json", {}).get("ids", {})  # 公式発表で確認したゲームパス追加予定
 GAMEPASS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
+trials = load_json("trials.json", {})  # 無料体験版が付いている作品（update_trials.py）
 app_times = load_json("app_times.json", {})  # アプリ側の発売日時（日本時間 "YYYY-MM-DD HH:MM"）
 rel_dates = {k: v for k, v in load_json("release_dates.json", {}).items() if v >= APP_WAIT}
 
@@ -128,6 +129,8 @@ for gid, r in cat.items():
         g["e"] = r["e"]
     if DEMO.search(r["t"]):
         g["dm"] = 1  # 体験版
+    if gid in trials:
+        g["tr"] = 1  # 本編に無料体験版（トライアル）が付いている。体験版タブにも出す
     j = ja_name(r["t"], dt.get("desc") or "")
     if j:
         g["j"] = j  # 日本での名前（「井戸の烏」など）

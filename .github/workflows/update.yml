@@ -92,6 +92,10 @@ jobs:
         if: inputs.skip_list != 'yes'
         continue-on-error: true
         run: python scripts/update_dates.py
+      - name: 無料体験版（トライアル）が付いている作品を調べる（日曜の朝は全作品）
+        if: inputs.skip_list != 'yes'
+        continue-on-error: true
+        run: python scripts/update_trials.py
       - name: 一覧を保存
         if: inputs.skip_list != 'yes'
         run: sh scripts/commit_data.sh "一覧更新"

@@ -73,6 +73,7 @@ legend{font-family:var(--f-display);font-weight:700;font-size:13px;margin-bottom
 .row{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:start;font:inherit;color:inherit;text-align:left}
 .row:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:6px}
 .row .title,.row .pub{display:block}
+.tag.tr{border-color:var(--accent);color:var(--accent)}
 .gu{margin:0;font-size:12px;line-height:1.6;color:var(--muted);border-left:2px solid var(--line);padding-left:8px}
 .detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:10px}
 .desc{margin:0;font-size:13.5px;line-height:1.85;max-width:68ch}
@@ -670,6 +671,7 @@ function card(g){
     g.versions.some(v => v.dl) ? `<span class="tag dlt" title="DLC・追加コンテンツあり">DLC ${Math.max(...g.versions.map(v => v.dl || 0))}</span>` : "",
     ...g.gp.map(x => `<span class="tag gp${SEL.gp.has(x) ? " sel" : ""}">${esc(x)}${g.gx && g.gx[x] ? `<span class="gx">${g.gx[x] === "soon" ? "まもなく終了" : `〜${+g.gx[x].slice(5,7)}/${+g.gx[x].slice(8,10)}`}</span>` : ""}</span>`),
     ...Object.entries(g.gn || {}).map(([x, d]) => `<span class="tag gp soon">${esc(x)}<span class="gn">${+d.slice(5,7)}/${+d.slice(8,10)}〜</span></span>`),
+    viewTab() === "demo" && hasTrial(g) ? `<span class="tag tr">無料体験版あり</span>` : "",
     g.pa ? `<span class="tag${SEL.pa ? " sel" : ""}">Play Anywhere</span>` : "",
     ...g.pl.filter(x => PL[x]).map(x => `<span class="tag${SEL.pl.has(x) ? " sel" : ""}">${PL[x]}</span>`),
     // コメントはほかのタグと性質が違うので、改行して最後に置く
@@ -685,6 +687,7 @@ function card(g){
     : `<a class="btn" href="${store(g.id)}" target="_blank" rel="noopener">公式ストアで見る</a>`;
   const detail = open ? `<div class="detail" id="detail-${g.id}">
       ${g.versions.some(v => v.raw.gu) ? `<p class="gu">※ストアのデータではゲームパスへの追加予定が入っていますが、まだ公式発表（Xbox Wire）で確認できていない情報です。参考程度にご覧ください。</p>` : ""}
+      ${hasTrial(g) ? `<p class="gu">この作品には無料体験版があります。本体やXboxアプリのストアページから遊べます（ウェブのストアページには表示されません）。</p>` : ""}
       ${descHtml(g)}
       ${g.lo ? `<p class="lo">ハコディグ記録上の最安値：<b>${yen(g.lo[0])}</b>（${g.lo[1].replace(/-/g, "/")}）</p>` : ""}
       <div class="links">${links}</div>
@@ -715,6 +718,7 @@ const PREVIEW = /game preview|ゲーム ?プレビュー/i;
 // 発売中・発売予定の判定（CLAUDE.md「発売中・発売予定の分け方」の順番どおり。scripts/build.py の is_released と同じ）
 // 日付と時刻は、ページを開いた瞬間の日本時間で比べる（サイトを作った日時は使わない）
 const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
+const hasTrial = g => g.versions ? g.versions.some(v => v.raw.tr) : !!g.tr;  // 本編に無料体験版（トライアル）が付いている
 const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 const released1 = g => g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
   : g.gd ? g.gp.length > 0
@@ -730,7 +734,7 @@ function inTab(g){
   if (FAVONLY && ME.user && !isFav(g)) return false;  // 「★ お気に入りのみ」
   if (BIG && !inBig(g, BIG)) return false;  // 大型セールを選んでいるとき
   if (v === "all") return true;
-  if (v === "demo") return !!g.dm;
+  if (v === "demo") return !!g.dm || hasTrial(g);  // 体験版タブ：体験版の商品と、本編に無料体験版が付いている作品
   if (g.dm) return false;
   if (v === "sale") return onSale(g);
   if (v === "released") return released(g);
@@ -885,7 +889,7 @@ function counts(){
   $("#n-released").textContent = FULL ? DATA.filter(g => !g.dm && released(g)).length.toLocaleString("ja-JP") : "…";
   $("#n-upcoming").textContent = DATA.filter(g => !g.dm && !released(g)).length;
   $("#n-sale").textContent = FULL ? DATA.filter(g => !g.dm && onSale(g)).length : "…";
-  $("#n-demo").textContent = FULL ? DATA.filter(g => g.dm).length : "…";
+  $("#n-demo").textContent = FULL ? DATA.filter(g => g.dm || hasTrial(g)).length : "…";
   $("#n-all").textContent = "";
   $("#n-fav").textContent = DATA.filter(g => !isHidden(g) && isFav(g)).length;
   $("#n-hid").textContent = DATA.filter(isHidden).length;

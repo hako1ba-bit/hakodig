@@ -1,0 +1,48 @@
+"""本編に「無料体験版（トライアル）」が付いている作品を、Xboxアプリと同じ商品データベース（displaycatalog）で調べる。
+ウェブストアのページには出ないが、本体・Xboxアプリのストアでは「無料体験版」として遊べる（例：AKIBA LOST）。
+結果は data/trials.json {作品ID: 体験できる時間（わかるときだけ。例 "PT2H"）}。build.py が体験版タブに入れる（tr）。
+毎朝は新しく載った作品だけ、日曜の朝と trials.json がないときは全作品を調べる。"""
+import datetime
+import json
+import os
+import sys
+from common import http, load_json, save_json, load_jsonl
+
+DC = "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds={ids}&market=JP&languages=ja-jp"
+
+
+def main():
+    cat = load_jsonl("catalog.jsonl")
+    old = load_json("trials.json", None)
+    jst = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+    full = old is None or len(old) < 5 or jst.weekday() == 6 or "--full" in sys.argv  # 初回（まだほとんど調べていない）も全作品
+    if full:
+        todo = list(cat)
+    else:
+        fs = load_json("first_seen.json", {})
+        todo = [i for i in cat if i in fs]
+    out = {} if full else dict(old)
+    for k in todo:
+        out.pop(k, None)
+    failed = 0
+    for i in range(0, len(todo), 20):
+        ids = todo[i:i + 20]
+        try:
+            j = json.loads(http(DC.format(ids=",".join(ids)), tries=2))
+        except Exception as e:
+            failed += 1
+            if old:
+                out.update({k: old[k] for k in ids if k in old})  # 取れなかった分は前の結果を残す
+            continue
+        for p in j.get("Products") or []:
+            for a in p.get("DisplaySkuAvailabilities") or []:
+                pr = (a.get("Sku") or {}).get("Properties") or {}
+                if pr.get("IsTrial"):
+                    out[p["ProductId"]] = pr.get("TrialDuration") or ""
+                    break
+    save_json("trials.json", dict(sorted(out.items())))
+    print(f"無料体験版：{len(out)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、失敗 {failed} 回）")
+
+
+if __name__ == "__main__":
+    main()
