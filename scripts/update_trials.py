@@ -1,6 +1,6 @@
 """本編に「無料体験版（トライアル）」が付いている作品を、Xboxアプリと同じ商品データベース（displaycatalog）で調べる。
 ウェブストアのページには出ないが、本体・Xboxアプリのストアでは「無料体験版」として遊べる（例：AKIBA LOST）。
-結果は data/trials.json {作品ID: 体験できる時間（わかるときだけ。例 "PT2H"）}。build.py が体験版タブに入れる（tr）。
+結果は data/trials.json {作品ID: 1}（体験できる時間は表示しない）。build.py が体験版タブに入れる（tr）。
 毎朝は新しく載った作品だけ、日曜の朝と trials.json がないときは全作品を調べる。"""
 import datetime
 import json
@@ -38,7 +38,7 @@ def main():
             for a in p.get("DisplaySkuAvailabilities") or []:
                 pr = (a.get("Sku") or {}).get("Properties") or {}
                 if pr.get("IsTrial"):
-                    out[p["ProductId"]] = pr.get("TrialDuration") or ""
+                    out[p["ProductId"]] = 1  # 体験できる時間は起動しないとわからないので持たない
                     break
     save_json("trials.json", dict(sorted(out.items())))
     print(f"無料体験版：{len(out)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、失敗 {failed} 回）")
