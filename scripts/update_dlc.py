@@ -1,21 +1,32 @@
 """DLC（アドオン）の一覧を取る。
-対象: 格闘ゲーム（ジャンルに「格闘」を含む作品。体験版は除く）＋ data/dlc_targets.json で手動指定した作品。
-朝の回は対象を全部、夕方の回（--evening）はDLCがあると分かっている作品だけ取り直す（セール価格の反映用）。
+対象: 全作品（体験版・サウンドトラック等は除く）。
+朝の回: 格闘ゲームと data/dlc_targets.json の作品は毎回。ほかの作品は、まだ見ていない作品（新着）→確認が古い順に、
+決めた時間（--minutes）まで巡回する（data/dlc_checked.json に確認した日を残す）。
+夕方の回（--evening）はDLCがあると分かっている作品だけ、確認が古い順に時間まで取り直す（セール価格の反映用）。
 ストアの「この作品のアドオン」の一覧を1秒間隔で順番に取り、data/dlc.json に保存する。"""
 import argparse, json, re, time
 from common import *
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--evening", action="store_true")
+ap.add_argument("--minutes", type=float, default=45, help="巡回に使う時間（分）")
 args = ap.parse_args()
 
 cat = load_jsonl("catalog.jsonl")
 old = load_json("dlc.json", {})
 DEMO = re.compile(r"体験版|デモ版|トライアル版|\bdemo\b|\bfree trial\b", re.I)
-targets = [i for i, r in cat.items() if "格闘" in (r.get("cat") or "") and not DEMO.search(r["t"])]
-targets += [i for i in load_json("dlc_targets.json", []) if i in cat and i not in targets]
+SKIP = re.compile(r"サウンドトラック|soundtrack|\bOST\b|アートブック|artbook", re.I)
+checked = load_json("dlc_checked.json", {})
+always = [i for i, r in cat.items() if "格闘" in (r.get("cat") or "") and not DEMO.search(r["t"])]
+always += [i for i in load_json("dlc_targets.json", []) if i in cat and i not in always]
 if args.evening:
-    targets = [i for i in targets if i in old]
+    targets = sorted((i for i in old if i in cat), key=lambda i: old[i].get("at", ""))
+else:
+    aw = set(always)
+    rest = [i for i, r in cat.items() if i not in aw and not DEMO.search(r["t"]) and not SKIP.search(r["t"])]
+    rest.sort(key=lambda i: (i in checked, checked.get(i, "")))  # 未確認（新着）→確認が古い順
+    targets = always + rest
+DEADLINE = time.time() + args.minutes * 60
 
 NAME_IN = re.compile(r"[「\"“]([^」\"”]{1,30})[」\"”]")
 def contents(desc):
@@ -84,7 +95,9 @@ def bundled_all(gid):
 T = today()
 out = dict(old)
 ok = 0
-for gid in targets:
+for n, gid in enumerate(targets):
+    if time.time() > DEADLINE and (args.evening or n >= len(always)):
+        break
     try:
         sub = {}
         items = addons(gid, sub)
@@ -92,6 +105,7 @@ for gid in targets:
         print("dlc failed:", gid, e, flush=True)
         continue
     ok += 1
+    checked[gid] = T
     if items:
         try:
             inc = bundled_all(gid)
@@ -100,8 +114,9 @@ for gid in targets:
         out[gid] = {"at": T, "items": items, "inc": inc, "sub": sub}
     else:
         out.pop(gid, None)
-# 対象から外れた作品（ストアから消えた等）は消す
-keep = set(i for i, r in cat.items() if "格闘" in (r.get("cat") or "")) | set(load_json("dlc_targets.json", []))
-out = {k: v for k, v in out.items() if k in keep}
+# ストアから消えた作品は消す
+out = {k: v for k, v in out.items() if k in cat}
 save_json("dlc.json", dict(sorted(out.items())))
+save_json("dlc_checked.json", dict(sorted((k, v) for k, v in checked.items() if k in cat)))
+print(f"dlc: all titles checked at least once {sum(1 for i in cat if i in checked)}/{len(cat)}", flush=True)
 print(f"dlc: checked {ok}/{len(targets)}, games with DLC {len(out)}, items {sum(len(v['items']) for v in out.values())}", flush=True)
