@@ -37,7 +37,8 @@ def main():
         for p in j.get("Products") or []:
             for a in p.get("DisplaySkuAvailabilities") or []:
                 pr = (a.get("Sku") or {}).get("Properties") or {}
-                if pr.get("IsTrial"):
+                # 無料体験版の印（IsTrial）は多くの作品に付いているが、ストアで手に入れられる（Purchase できる）ものだけが本当の無料体験版
+                if pr.get("IsTrial") and any("Purchase" in (x.get("Actions") or []) for x in a.get("Availabilities") or []):
                     out[p["ProductId"]] = 1  # 体験できる時間は起動しないとわからないので持たない
                     break
     save_json("trials.json", dict(sorted(out.items())))
