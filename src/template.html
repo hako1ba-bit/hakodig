@@ -773,7 +773,7 @@ function inBig(g, b){
   if (b.c) return onSale(g) && !g.dm && !!BIGSET[b.c] && g.versions.some(x => BIGSET[b.c].has(x.id)) && ss >= (b.s || "0000") && ss <= (b.u || "9999");
   return onSale(g) && !g.dm && b.e.includes(g.price.end) && (g.ss || "0000").slice(0, 10) >= (b.s || "0000") && (g.ss || "0000").slice(0, 10) <= (b.u || "9999"); }
 let BIGN = [], BIGD = null, BIGL = 0;  // 本数（全データを読み込んだら数え直す）
-const BIGV = BIGS.filter(b => !b.f || Date.now() >= Date.parse(b.f));  // 開始時刻（from）より前は出さない
+const BIGV = BIGS.filter(b => (!b.f || Date.now() >= Date.parse(b.f)) && (!b.t || Date.now() < Date.parse(b.t)));  // 開始時刻（from）より前と、終了時刻（to）を過ぎたら出さない
 function renderBig(v){
   if (BIGD !== DATA || BIGL !== Object.keys(BIGSET).length){ BIGD = DATA; BIGL = Object.keys(BIGSET).length; BIGN = BIGV.map(b => DATA.filter(g => inBig(g, b)).length); }
   const html = BIGV.map((b, i) => {
