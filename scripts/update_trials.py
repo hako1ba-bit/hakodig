@@ -48,6 +48,12 @@ def main():
                     except ValueError:
                         out[p["ProductId"]] = 1
                     break
+    # 安全装置：結果がおかしい（全作品の3％を超える、または前回から100本以上増えた）ときは保存しない。公開前に人が確かめる
+    prev = len(old or {})
+    if len(out) > len(cat) * 0.03 or len(out) - prev > 100:
+        print(f"::warning::無料体験版が {len(out)} 本（前回 {prev} 本）。多すぎるので保存しない。中身を確かめてから手で反映する")
+        save_json("trials_check.json", dict(sorted(out.items())))  # 確かめる用（サイトには使わない）
+        return
     save_json("trials.json", dict(sorted(out.items())))
     print(f"無料体験版：{len(out)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、失敗 {failed} 回）")
 
