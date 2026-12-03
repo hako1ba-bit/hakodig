@@ -157,8 +157,15 @@ for i, r in fresh.items():
         ss[i] = mark; ss_new.add(i)
 save_json("sale_start.json", dict(sorted(ss.items())))
 
-# 5b2. ゲームパスに入った日がストアのデータにない作品（ARC Raiders など）は、ハコディグが初めてゲームパスを見つけた日を使う（data/gp_seen.json）
 GPS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
+# 5b1. ゲームパスに入った日は最初の日をキープする（2026-12-04 決定）。ストアは入った日を書き換えることがあり（スカル アンド ボーンズ：11/9→11/20→12/3）、
+#      あとから別のプラン（Premium など）に追加されても日付は変えない。ゲームパスから完全に外れたら記録を消し、また入ったらその日を使う
+for i, r in fresh.items():
+    o = cat.get(i) or {}
+    if o.get("ge") and any(x in GPS for x in o.get("gp") or []) and any(x in GPS for x in r.get("gp") or []):
+        r["ge"] = min(o["ge"], r["ge"]) if r.get("ge") else o["ge"]
+
+# 5b2. ゲームパスに入った日がストアのデータにない作品（ARC Raiders など）は、ハコディグが初めてゲームパスを見つけた日を使う（data/gp_seen.json）
 gs_old = load_json("gp_seen.json", {})
 gs = {}
 for i, r in fresh.items():
