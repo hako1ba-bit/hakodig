@@ -38,8 +38,15 @@ def main():
             for a in p.get("DisplaySkuAvailabilities") or []:
                 pr = (a.get("Sku") or {}).get("Properties") or {}
                 # 無料体験版の印（IsTrial）は多くの作品に付いているが、ストアで手に入れられる（Purchase できる）ものだけが本当の無料体験版
-                if pr.get("IsTrial") and any("Purchase" in (x.get("Actions") or []) for x in a.get("Availabilities") or []):
-                    out[p["ProductId"]] = 1  # 体験できる時間は起動しないとわからないので持たない
+                buy = [x for x in a.get("Availabilities") or [] if "Purchase" in (x.get("Actions") or [])]
+                if pr.get("IsTrial") and buy:
+                    # 公開の日時（日本時間）。もともと公開済みなら 1。まだ先なら "YYYY-MM-DD HH:MM"（その時刻を過ぎたら表示）
+                    st = min((x.get("Conditions") or {}).get("StartDate") or "" for x in buy)
+                    try:
+                        t = datetime.datetime.fromisoformat(st[:19]) + datetime.timedelta(hours=9)
+                        out[p["ProductId"]] = t.strftime("%Y-%m-%d %H:%M") if t.year > 2000 else 1
+                    except ValueError:
+                        out[p["ProductId"]] = 1
                     break
     save_json("trials.json", dict(sorted(out.items())))
     print(f"無料体験版：{len(out)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、失敗 {failed} 回）")

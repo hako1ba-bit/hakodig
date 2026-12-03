@@ -130,7 +130,7 @@ for gid, r in cat.items():
     if DEMO.search(r["t"]):
         g["dm"] = 1  # 体験版
     if gid in trials:
-        g["tr"] = 1  # 本編に無料体験版（トライアル）が付いている。体験版タブにも出す
+        g["tr"] = trials[gid]  # 本編に無料体験版（トライアル）が付いている。1＝公開済み、日時＝その時刻に公開
     j = ja_name(r["t"], dt.get("desc") or "")
     if j:
         g["j"] = j  # 日本での名前（「井戸の烏」など）

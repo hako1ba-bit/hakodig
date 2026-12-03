@@ -718,7 +718,9 @@ const PREVIEW = /game preview|ゲーム ?プレビュー/i;
 // 発売中・発売予定の判定（CLAUDE.md「発売中・発売予定の分け方」の順番どおり。scripts/build.py の is_released と同じ）
 // 日付と時刻は、ページを開いた瞬間の日本時間で比べる（サイトを作った日時は使わない）
 const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ");
-const hasTrial = g => (g.versions ? g.versions.some(v => v.raw.tr) : !!g.tr) && released(g);  // 本編に無料体験版（トライアル）が付いている。発売前の作品には出さない
+// 本編に無料体験版（トライアル）があり、ストアで公開済み（公開日時を過ぎた）。本編が発売前でも、体験版が公開済みなら出す
+const trialOpen = r => r && r.tr && (r.tr === 1 || r.tr <= NOW_JST());
+const hasTrial = g => g.versions ? g.versions.some(v => trialOpen(v.raw)) : trialOpen(g);
 const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 const released1 = g => g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
   : g.gd ? g.gp.length > 0
