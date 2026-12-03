@@ -6,9 +6,23 @@ import datetime
 import json
 import os
 import sys
-from common import http, load_json, save_json, load_jsonl
+from common import http, load_json, save_json, load_jsonl, STORE, preloaded
 
 DC = "https://displaycatalog.mp.microsoft.com/v7.0/products?bigIds={ids}&market=JP&languages=ja-jp"
+
+
+def on_store(gid, sku):
+    """ウェブストアのページと照らし合わせる：そのページの販売情報に、体験版の SKU が「手に入れる（Purchase）」付きで載っているときだけ True。
+    データベースの印だけではタグを付けない（2026-12-03 の失敗から）。"""
+    try:
+        st = preloaded(http(STORE.format(loc="ja-JP", id=gid)).decode("utf-8", "replace")) or {}
+    except Exception:
+        return False
+    av = ((st.get("core2") or {}).get("products") or {}).get("availabilitySummaries") or {}
+    for x in ((av.get(gid) or {}).get(sku) or {}).values():
+        if "Purchase" in (x.get("actions") or []):
+            return True
+    return False
 
 
 def main():
@@ -39,7 +53,7 @@ def main():
                 pr = (a.get("Sku") or {}).get("Properties") or {}
                 # 無料体験版の印（IsTrial）は多くの作品に付いているが、ストアで手に入れられる（Purchase できる）ものだけが本当の無料体験版
                 buy = [x for x in a.get("Availabilities") or [] if "Purchase" in (x.get("Actions") or [])]
-                if pr.get("IsTrial") and buy:
+                if pr.get("IsTrial") and buy and on_store(p["ProductId"], (a.get("Sku") or {}).get("SkuId")):
                     # 公開の日時（日本時間）。もともと公開済みなら 1。まだ先なら "YYYY-MM-DD HH:MM"（その時刻を過ぎたら表示）
                     st = min((x.get("Conditions") or {}).get("StartDate") or "" for x in buy)
                     try:
