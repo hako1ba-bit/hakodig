@@ -157,6 +157,22 @@ for i, r in fresh.items():
         ss[i] = mark; ss_new.add(i)
 save_json("sale_start.json", dict(sorted(ss.items())))
 
+# 5b2. ゲームパスに入った日がストアのデータにない作品（ARC Raiders など）は、ハコディグが初めてゲームパスを見つけた日を使う（data/gp_seen.json）
+GPS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
+gs_old = load_json("gp_seen.json", {})
+gs = {}
+for i, r in fresh.items():
+    if r.get("ge") or not any(x in GPS for x in r.get("gp") or []):
+        continue
+    if i in gs_old:
+        gs[i] = gs_old[i]
+    elif not any(x in GPS for x in (cat.get(i) or {}).get("gp") or []) and i in cat:
+        gs[i] = T  # 前回はゲームパスになかった → 今日入った
+    else:
+        continue  # 前からゲームパスにあって入った日が分からないものは付けない
+    r["ge"] = gs[i]
+save_json("gp_seen.json", dict(sorted(gs.items())))
+
 # 5c. ハコディグに初めて載った日時（同じ発売日の作品は、あとから載ったものを上に並べるため）。14日たったら消す（最初に読むデータを増やしすぎない）
 now_jst = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d %H:%M")
 fs = {i: t for i, t in load_json("first_seen.json", {}).items() if i in fresh and t[:10] >= today(-14)}
