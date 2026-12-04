@@ -23,6 +23,12 @@
   "store": "2026-12-04 02:00",
   "t": "Aeterna Lucis"
  },
+ "9N49THHKJP61": {
+  "app": "2026-12-04 09:00",
+  "same": true,
+  "store": "2026-12-04 09:00",
+  "t": "Yolk & Yonder"
+ },
  "9N57QQZ1FKQP": {
   "app": "2026-12-03 09:00",
   "same": true,
@@ -65,11 +71,23 @@
   "store": "2026-12-01 19:00",
   "t": "Hela：ちいさなねずみと魔法の森"
  },
+ "9NQBQC36NQ9X": {
+  "app": "2026-12-04 09:00",
+  "same": true,
+  "store": "2026-12-04 09:00",
+  "t": "Yolk & Yonder (Xbox Series)"
+ },
  "9NRP5C8ZRG6P": {
   "app": "2026-12-04 01:00",
   "same": true,
   "store": "2026-12-04 01:00",
   "t": "大鍛冶師"
+ },
+ "9NRZPFDW49MW": {
+  "app": "2026-12-18 03:00",
+  "same": true,
+  "store": "2026-12-18 03:00",
+  "t": "PBA Pro Bowling 2027"
  },
  "9NT0WK0QG9P2": {
   "app": "2026-12-04 03:00",
@@ -83,11 +101,23 @@
   "store": "2026-12-04 02:00",
   "t": "SOMBRAS: negative frames"
  },
+ "9P1BL4MWKFBS": {
+  "app": "2026-12-04 09:00",
+  "same": true,
+  "store": "2026-12-04 09:00",
+  "t": "LarsGadiel"
+ },
  "9P43B4SRJK0S": {
   "app": "2026-12-03 18:00",
   "same": true,
   "store": "2026-12-03 18:00",
   "t": "Edge of Memories"
+ },
+ "9P55HSKZLHM2": {
+  "app": "2026-12-04 09:00",
+  "same": true,
+  "store": "2026-12-04 09:00",
+  "t": "Yolk & Yonder (Windows)"
  },
  "9P71VBRKDB72": {
   "app": "2026-12-03 00:00",
@@ -113,6 +143,12 @@
   "store": "2026-12-15 00:00",
   "t": "Rock, Paper, Rumble"
  },
+ "9PKJ0WF7PTHH": {
+  "app": "2026-12-11 15:00",
+  "same": true,
+  "store": "2026-12-11 15:00",
+  "t": "I Am Jesus Christ"
+ },
  "9PN8N0XZMLZG": {
   "app": "2026-12-02 15:00",
   "same": true,
@@ -130,5 +166,17 @@
   "same": true,
   "store": "2026-12-02 09:00",
   "t": "The Falconeer: Revolution Remaster"
+ },
+ "9PP0X4WZSSRG": {
+  "app": "2026-12-12 02:00",
+  "same": true,
+  "store": "2026-12-12 02:00",
+  "t": "Minigolf Brake!"
+ },
+ "9PP6VCD68R0M": {
+  "app": "2026-12-11 09:00",
+  "same": true,
+  "store": "2026-12-11 09:00",
+  "t": "アルファディアF"
  }
 }
