@@ -218,7 +218,8 @@ for g in games:
         hidden += 1
         continue
     # ストアの残骸：発売日（ストアかアプリ）を過ぎたのに、ストアページに自分の販売がなく（ほかの商品の販売だけ）価格もゲームパスもない（デラックス版の中身・販売の終わったセット版など）は表示しない
-    if g.get("np") and g["d"] and g["d"] < T and g.get("pr") is None and not g["gp"]:
+    # ゲームパスの印があっても、ストアに発売日がなくアプリの日付だけで、その日を過ぎても価格も自分の販売もないもの（ゲームパス版として先に作られた商品ページの残り。例：フリースタイルフットボール2）も表示しない
+    if g.get("np") and g["d"] and g["d"] < T and g.get("pr") is None and (not g["gp"] or (not g.get("sd") and not g.get("gd") and g["d"] >= APP_WAIT)):
         hidden += 1
         husk.append(g["t"])
         continue
