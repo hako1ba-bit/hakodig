@@ -7,7 +7,7 @@
 // - 書き込み系のAPIは、このサイト自身から来たリクエスト（Origin が一致）だけを受け付ける。
 // - IPアドレスは保存しない。
 
-import { watchdog, WATCH_CRONS } from "./watchdog.js";
+import { watchdog, recordWatch, WATCH_CRONS } from "./watchdog.js";
 
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
@@ -38,7 +38,11 @@ export default {
   async scheduled(event, env, ctx) {
     if (!env.GH_DISPATCH) return;
     // 5:02・17:02 は見張りだけ（worker/watchdog.js）
-    if (WATCH_CRONS.includes(event.cron)) return watchdog(env, (p, o) => ghApi(env, p, o));
+    if (WATCH_CRONS.includes(event.cron)) {
+      let result;
+      try { result = await watchdog(env, (p, o) => ghApi(env, p, o)); } catch (e) { result = { error: String(e) }; }
+      return recordWatch(env, { cron: event.cron, ...result });
+    }
     // 火曜の追加更新は、朝・夕方の「済んでいれば何もしない」判定にかけず、必ず一覧を取り直す
     await dispatch(env, event.cron === "7 2 * * TUE" ? { detail_minutes: "20" } : { scheduled: "yes" });
   },
@@ -170,6 +174,11 @@ async function api(req, env, url) {
   const body = m === "POST" ? await req.json().catch(() => ({})) : {};
 
   if (p === "/api/health") return json({ ok: true, login: ready(env) });
+  // 毎日の更新の見張りの結果（最新10件。GitHub の実行IDと状態だけ）
+  if (p === "/api/watch" && m === "GET") {
+    const { results } = await env.DB.prepare("SELECT at, result FROM watch_log ORDER BY id DESC LIMIT 10").all();
+    return json({ watch: results.map(r => ({ at: r.at, ...JSON.parse(r.result) })) });
+  }
 
   // コメント一覧はログインしていなくても見られる
   if (p === "/api/comments" && m === "GET") {

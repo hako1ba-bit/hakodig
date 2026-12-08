@@ -26,5 +26,9 @@ migrations_dir = "worker/migrations"
 # 20:02・8:02 = 5:02・17:02 の見張り（朝は合図の45分後・夕方は30分後。cron の数を増やさないよう1つにまとめる。GitHub側で実行が待ちのまま止まっていたら取り消して合図し直す。worker/watchdog.js）
 crons = ["17 19 * * *", "32 7 * * *", "7 2 * * TUE", "2 8,20 * * *"]
 
+# ログは見張りなどの console.log だけ残す（リクエストごとの自動ログは取らない。IPアドレスなどを残さないため。2026-12-08）
 [observability]
-enabled = false
+enabled = true
+
+[observability.logs]
+invocation_logs = false

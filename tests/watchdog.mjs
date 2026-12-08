@@ -6,15 +6,18 @@ const NOW = Date.parse("2026-12-07T20:02:00Z"); // 日本時間 12/8 5:02
 const ago = m => new Date(NOW - m * 60000).toISOString();
 const res = (status, body = {}) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
 
-function fakeApi(runs, jobs = {}, cancelStatus = 202) {
+function fakeApi(runs, jobs = {}, cancelStatus = 202, cancelWorks = true) {
   const calls = [];
+  const gone = new Set();
   const api = async (path, opt = {}) => {
     calls.push(`${opt.method || "GET"} ${path}`);
     if (path.startsWith("/actions/workflows/update.yml/runs")) return res(200, { workflow_runs: runs });
     const m = path.match(/^\/actions\/runs\/(\d+)\/jobs$/);
     if (m) return res(200, { total_count: jobs[m[1]] ?? 0 });
-    if (path.endsWith("/cancel")) return res(cancelStatus);
-    if (path.endsWith("/force-cancel")) return res(202);
+    if (path.endsWith("/force-cancel")) { gone.add(path.split("/")[3]); return res(202); }
+    if (path.endsWith("/cancel")) { if (cancelStatus === 202 && cancelWorks) gone.add(path.split("/")[3]); return res(cancelStatus); }
+    const st = path.match(/^\/actions\/runs\/(\d+)$/);
+    if (st) return res(200, { status: gone.has(st[1]) ? "completed" : "queued" });
     if (path.endsWith("/dispatches")) return res(204);
     return res(404);
   };
@@ -22,12 +25,14 @@ function fakeApi(runs, jobs = {}, cancelStatus = 202) {
 }
 
 let fail = 0;
-async function check(name, runs, jobs, want, cancelStatus) {
-  const { api, calls } = fakeApi(runs, jobs, cancelStatus);
+async function check(name, runs, jobs, want, cancelStatus, cancelWorks) {
+  const { api, calls } = fakeApi(runs, jobs, cancelStatus, cancelWorks);
   const log = console.log; console.log = () => {};
-  const got = await watchdog({}, api, NOW);
+  const res0 = await watchdog({}, api, NOW, async () => {});
   console.log = log;
-  const ok = JSON.stringify(got) === JSON.stringify(want.result) &&
+  const got = { cancelled: res0.cancelled.map(c => c.id), redispatched: res0.redispatched };
+  const afterOk = res0.cancelled.every(c => c.after === "completed");
+  const ok = afterOk && JSON.stringify(got) === JSON.stringify(want.result) &&
     (want.calls || []).every(c => calls.includes(c)) && (want.notCalls || []).every(c => !calls.includes(c));
   console.log(ok ? "OK  " : "NG  ", name, ok ? "" : JSON.stringify({ got, calls }));
   if (!ok) fail++;
@@ -57,6 +62,13 @@ await check("実行がなければ合図し直す", [done], {}, { result: { canc
 // ふつうの取り消しが効かない → 強制取り消し
 await check("取り消せないときは強制取り消し", [{ id: 8, status: "queued", created_at: ago(45) }], {},
   { result: { cancelled: [8], redispatched: true }, calls: ["POST /actions/runs/8/force-cancel"] }, 409);
+
+// 取り消しの合図は受け付けられたのに残る（12/8 17:02 の再現）→ 確かめて強制取り消し
+await check("取り消しが効かず残ったら強制取り消し", [{ id: 10, status: "queued", created_at: ago(45) }], {},
+  { result: { cancelled: [10], redispatched: true }, calls: ["POST /actions/runs/10/cancel", "GET /actions/runs/10", "POST /actions/runs/10/force-cancel"] }, 202, false);
+// 取り消しが効いたら強制取り消しはしない
+await check("取り消しが効けば強制取り消しはしない", [{ id: 11, status: "queued", created_at: ago(45) }], {},
+  { result: { cancelled: [11], redispatched: true }, notCalls: ["POST /actions/runs/11/force-cancel"] });
 
 console.log(fail ? `${fail} 件 NG` : "すべて OK");
 process.exit(fail ? 1 : 0);
