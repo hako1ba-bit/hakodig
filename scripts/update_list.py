@@ -222,9 +222,23 @@ new_ids = [i for i in fresh if i not in cat]
 n_new = sum(1 for i in new_ids if not DEMO_T.search(fresh[i]["t"]))
 n_demo = sum(1 for i in new_ids if DEMO_T.search(fresh[i]["t"]))
 n_sale = len(ss_new)
-n_gp = sum(1 for i, r in fresh.items() if i in cat and (set(r.get("gp", [])) & GPT) - set(cat[i].get("gp", [])))
+# ゲームパス：初めて入った作品と、前からほかのプランに入っていて対象プランが増えた作品を分けて書く
+# （2026-12-09。Ultimate に入っていたユービーアイソフトの作品に PC Game Pass が加わったのを「6本追加」と書き、新しく入ったように読めたため）
+n_gp, widened = 0, {}
+for i, r in fresh.items():
+    if i not in cat:
+        continue
+    before, after = set(cat[i].get("gp", [])) & GPT, set(r.get("gp", [])) & GPT
+    if not after - before:
+        continue
+    if before:
+        k = "・".join(p for p in ["Essential", "Premium", "Ultimate", "PC Game Pass"] if p in after - before)
+        widened[k] = widened.get(k, 0) + 1
+    else:
+        n_gp += 1
 parts = [f"新しい作品を{n_new}本追加" if n_new else "", f"体験版を{n_demo}本追加" if n_demo else "",
          f"セール開始 {n_sale}本" if n_sale else "", f"ゲームパスに{n_gp}本追加" if n_gp else ""]
+parts += [f"ほかのプランに入っていた{n}本が {k} にも追加" for k, n in widened.items()]
 parts = [x for x in parts if x]
 if parts:
     log = load_json("changelog.json", [])
