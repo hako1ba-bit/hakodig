@@ -7,6 +7,8 @@
 // - 書き込み系のAPIは、このサイト自身から来たリクエスト（Origin が一致）だけを受け付ける。
 // - IPアドレスは保存しない。
 
+import { watchdog, WATCH_CRONS } from "./watchdog.js";
+
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const SESSION_DAYS = 30;
@@ -19,19 +21,26 @@ const RESERVED = ["ハコイチバ", "ハコディグ", "hakoichiba", "hakodig",
 const fold = x => x.normalize("NFKC").toLowerCase().replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s\p{P}\p{S}ー]/gu, "");
 const reserved = nick => RESERVED.some(r => fold(nick).includes(fold(r)));
 
+// ---------- 毎日の更新の起動（GitHub Actions） ----------
+const ghApi = (env, path, opt = {}) => fetch("https://api.github.com/repos/hako1ba-bit/hakodig" + path, {
+  ...opt,
+  headers: { "authorization": `Bearer ${env.GH_DISPATCH}`, "accept": "application/vnd.github+json",
+             "user-agent": "hakodig-cron", "x-github-api-version": "2022-11-28" },
+});
+async function dispatch(env, inputs) {
+  const r = await ghApi(env, "/actions/workflows/update.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs }) });
+  if (!r.ok) console.log("dispatch failed", r.status);
+}
+
 export default {
   // 毎日の更新を正確な時刻に起動する（GitHubの定時実行は数時間遅れることがあるため）。
   // 朝 4:17・夕方 16:32（日本時間）に GitHub へ「更新を始めて」と合図するだけ。済んでいれば GitHub 側で何もせず終わる
   async scheduled(event, env, ctx) {
     if (!env.GH_DISPATCH) return;
-    const r = await fetch("https://api.github.com/repos/hako1ba-bit/hakodig/actions/workflows/update.yml/dispatches", {
-      method: "POST",
-      headers: { "authorization": `Bearer ${env.GH_DISPATCH}`, "accept": "application/vnd.github+json",
-                 "user-agent": "hakodig-cron", "x-github-api-version": "2022-11-28" },
-      // 火曜の追加更新は、朝・夕方の「済んでいれば何もしない」判定にかけず、必ず一覧を取り直す
-      body: JSON.stringify({ ref: "main", inputs: event.cron === "7 2 * * TUE" ? { detail_minutes: "20" } : { scheduled: "yes" } }),
-    });
-    if (!r.ok) console.log("dispatch failed", r.status);
+    // 5:02・17:02 は見張りだけ（worker/watchdog.js）
+    if (WATCH_CRONS.includes(event.cron)) return watchdog(env, (p, o) => ghApi(env, p, o));
+    // 火曜の追加更新は、朝・夕方の「済んでいれば何もしない」判定にかけず、必ず一覧を取り直す
+    await dispatch(env, event.cron === "7 2 * * TUE" ? { detail_minutes: "20" } : { scheduled: "yes" });
   },
   async fetch(req, env) {
     const url = new URL(req.url);

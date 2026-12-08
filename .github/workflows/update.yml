@@ -49,6 +49,8 @@ jobs:
           ref: main
       - name: 今日の更新が済んでいるか確認（定時実行のときだけ）
         id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           today=$(TZ=Asia/Tokyo date +%F)
           hour=$(TZ=Asia/Tokyo date +%-H)
@@ -69,6 +71,17 @@ jobs:
           # 0〜3時台に遅れて動いた定時の回は何もしない（朝の回は 4時以降に動かす。深夜に「朝の分」を済ませてしまい、4時からの朝の回が飛ばされるのを防ぐ）
           if [ "$sched" = "yes" ] && [ "$hour" -lt 4 ]; then skip=1; fi
           if [ "$sched" = "yes" ] && [ "$done" = "$today" ]; then skip=1; fi
+          # GitHub側で長く止まってから遅れて動き出した定時の回は何もしない（2026-12-08、4:17の回がジョブを作らないまま待ちで止まった）。
+          # 作られた日・回（朝／夕方／深夜）と、動き出した日・回が違えば終了。同じ回の中で前の更新の終わりを待っていた分はそのまま動く
+          created=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}" -q .created_at 2>/dev/null || true)
+          if [ "$sched" = "yes" ] && [ -n "$created" ]; then
+            cday=$(TZ=Asia/Tokyo date -d "$created" +%F); chour=$(TZ=Asia/Tokyo date -d "$created" +%-H)
+            if [ "$chour" -lt 16 ]; then cslot=morning; else cslot=evening; fi
+            if [ "$chour" -lt 4 ]; then cslot=night; fi
+            if [ "$cday" != "$today" ] || [ "$cslot" != "$slot" ]; then
+              echo "作られたのは $created（$cday $cslot）。遅れて動き出したので何もしない"; skip=1
+            fi
+          fi
           if [ "$skip" = "1" ]; then echo "この回の更新は済んでいるので終了"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
   update:
     needs: check
