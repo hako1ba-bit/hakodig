@@ -49,3 +49,25 @@ json.dump(found, open("probe_out/member_prices.json", "w"), ensure_ascii=False, 
 json.dump(dump, open("probe_out/sinking_city_2_raw.json", "w"), ensure_ascii=False, indent=1)
 print("::notice::調べた", len(todo), "本／会員向けらしい価格がある", len(found), "本")
 print("availability のキー:", sorted(keys))
+
+# 内訳（成果物を手元に落とせないので、ログに出す）
+import collections
+print("=== デラックス版の会員向けの選択肢（そのまま）===")
+for r in next(x for x in found if x["id"] == "9NR82BK0XP4F")["rows"]:
+    if r["remediation"]:
+        print(json.dumps({k: r[k] for k in ("list", "msrp", "start", "end", "remediations", "affirmations", "eligibility")}, ensure_ascii=False)[:1200]); break
+kind = collections.Counter(); samples = collections.defaultdict(list)
+for p in found:
+    norm = [r["list"] for r in p["rows"] if not r["remediation"] and r["list"] is not None]
+    n = min(norm) if norm else None
+    for r in p["rows"]:
+        if not r["remediation"]:
+            continue
+        rem = ",".join(sorted({str(x.get("BigId") or x.get("Id") or x.get("Type") or x) for x in (r["remediations"] or [])}))[:60]
+        rel = "安い" if n is not None and r["list"] is not None and r["list"] < n else ("同じ" if n == r["list"] else "通常価格なし" if n is None else "高い")
+        kind[(rem, rel)] += 1
+        if len(samples[(rem, rel)]) < 3:
+            samples[(rem, rel)].append(f'{p["title"][:30]} {r["list"]}/{r["msrp"]} 通常{n} 終了{(r["end"] or "")[:10]}')
+for k, v in kind.most_common(20):
+    print(v, k, samples[k])
+print("会員価格の方が安い作品:", len({p["id"] for p in found if any(r["remediation"] and r["list"] is not None and [x["list"] for x in p["rows"] if not x["remediation"]] and r["list"] < min(x["list"] for x in p["rows"] if not x["remediation"]) for r in p["rows"])}))
