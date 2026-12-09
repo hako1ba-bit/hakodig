@@ -109,6 +109,11 @@ jobs:
         if: inputs.skip_list != 'yes'
         continue-on-error: true
         run: python scripts/update_trials.py
+      - name: 会員向けセール（Game Pass・EA Play・Ubisoft+ の会員だけの価格）を全作品で調べる
+        if: inputs.skip_list != 'yes'
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python scripts/update_member.py
       - name: 一覧を保存
         if: inputs.skip_list != 'yes'
         run: sh scripts/commit_data.sh "一覧更新"

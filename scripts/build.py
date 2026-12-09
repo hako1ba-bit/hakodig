@@ -24,6 +24,7 @@ APP_WAIT = today(-30)  # アプリ側の日付を過ぎても、ストアに発�
 gp_announced = load_json("gp_announced.json", {}).get("ids", {})  # 公式発表で確認したゲームパス追加予定
 GAMEPASS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
 trials = load_json("trials.json", {})  # 無料体験版が付いている作品（update_trials.py）
+member = load_json("member.json", {})  # 会員向けセール（update_member.py）[会員価格, 通常価格, 割引率, 終了, 開始, 対象プラン]
 app_times = load_json("app_times.json", {})  # アプリ側の発売日時（日本時間 "YYYY-MM-DD HH:MM"）
 rel_dates = {k: v for k, v in load_json("release_dates.json", {}).items() if v >= APP_WAIT}
 
@@ -131,6 +132,8 @@ for gid, r in cat.items():
         g["dm"] = 1  # 体験版
     if gid in trials:
         g["tr"] = trials[gid]  # 本編に無料体験版（トライアル）が付いている。1＝公開済み、日時＝その時刻に公開
+    if gid in member:
+        g["mb"] = member[gid]  # 会員向けセール。開始・終了はページを開いたときの日本時間で判定（template の memberSale）
     j = ja_name(r["t"], dt.get("desc") or "")
     if j:
         g["j"] = j  # 日本での名前（「井戸の烏」など）
