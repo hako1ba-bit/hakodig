@@ -1,0 +1,25 @@
+# 試し（1回だけ。2026-12-09）：Game Pass 会員向けの価格が displaycatalog に入っているかを調べる。
+# データやサイトは変えない。結果は成果物（probe_out）に残す。確かめ終わったらこのファイルと scripts/probe_member_prices.py は消す
+name: 試し：会員価格の確認
+on:
+  workflow_dispatch:
+concurrency:
+  group: probe-member-prices
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 調べる
+        run: python scripts/probe_member_prices.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe_out
+          path: probe_out
