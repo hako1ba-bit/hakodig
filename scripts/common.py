@@ -18,10 +18,16 @@ ORDER = list(PASS.values())
 DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 
 
+def jst_now():
+    """日本時間の今（環境変数 HAKODIG_NOW="YYYY-MM-DD HH:MM" があればその時刻。過去のデータで試し直すとき用）"""
+    if os.environ.get("HAKODIG_NOW"):
+        return datetime.datetime.strptime(os.environ["HAKODIG_NOW"], "%Y-%m-%d %H:%M")
+    return (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).replace(tzinfo=None)
+
+
 def today(days=0):
     """日本時間の今日（days日ずらせる）を YYYY-MM-DD で返す"""
-    now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9, days=days)
-    return now.date().isoformat()
+    return (jst_now() + datetime.timedelta(days=days)).date().isoformat()
 
 
 def http(url, data=None, headers=None, tries=5):

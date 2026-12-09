@@ -741,12 +741,13 @@ const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 1
 const trialOpen = r => r && r.tr && (r.tr === 1 || r.tr <= NOW_JST());
 const hasTrial = g => g.versions ? g.versions.some(v => trialOpen(v.raw)) : trialOpen(g);
 const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
-const released1 = g => g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
+// rl＝一度発売中になった作品（build.py の shown.json）。発売予定に戻さない（2026-12-09〜）
+const released1 = g => g.rl ? true : g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
   : g.gd ? g.gp.length > 0
-  : (g.d && g.d >= APP_WAIT) ? false
+  : (g.d && g.d >= APP_WAIT && !g.gp.length) ? false  // サブスクで遊べる作品は、アプリの日付を待たず発売中（build.py と同じ）
   : (g.gp.length > 0 || !!g.rc || !!(g.pr && g.pr[0] > 0) || PREVIEW.test(g.t) || !/^9/.test(g.id) || !!g.rs || g.pl.includes("XCloud") || !!g.big);
 // まとめたカードは、ストアに発売日がある版があればその版で判断し、なければどれか1つの版が発売中なら発売中
-const released = g => { if (!g.versions) return released1(g); const vs = g.versions.map(v => v.raw), s = vs.filter(x => x.sd); return (s.length ? s : vs).some(released1); };
+const released = g => { if (!g.versions) return released1(g); const vs = g.versions.map(v => v.raw), s = vs.filter(x => x.sd); return vs.some(x => x.rl) || (s.length ? s : vs).some(released1); };
 function inTab(g){
   const v = viewTab();
   if (v === "hid") return isHidden(g);

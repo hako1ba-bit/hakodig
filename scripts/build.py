@@ -1,7 +1,7 @@
 import unicodedata
 import re
 """data/ の内容と src/template.html から、公開用のサイト一式を _site/ に作る。"""
-import shutil
+import shutil, sys
 from common import *
 
 ROOT = os.path.dirname(DATA)
@@ -17,7 +17,14 @@ force_rel, force_hide = set(overrides.get("released", [])), set(overrides.get("h
 man_dates = overrides.get("dates", {})  # 発売日の手動指定
 meta = load_json("meta.json", {})
 T = today()
-NOW_HM = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%H:%M")
+NOW_HM = jst_now().strftime("%H:%M")
+# 一度サイトに出したもの（2026-12-09〜。ナヴェさんの指摘：There are No Ghosts at the Grand (Game Preview) が、
+# ゲームパスに入った日にストアから追加日が消えて「発売日の記載なし」の一番下へ落ち、発売中の一覧から消えたように見えた）
+#   rel：一度発売中になった日時。その作品はもう発売予定に戻さない、ストアの残骸としても隠さない
+#   d・rt：最後に出した発売日（と時刻）。ストアやアプリから日付が消えても、この日付で出し続ける
+# --remember を付けたとき（毎日の更新）だけ書き足して data/shown.json に保存する
+shown = load_json("shown.json", {})
+REMEMBER = "--remember" in sys.argv
 # Xboxアプリと同じデータベースから補った発売日（update_dates.py）。これからの日付だけ使う
 # （過去の日付は、販売が止まった作品を「発売中」に移してしまうおそれがあるので使わない）
 APP_WAIT = today(-30)  # アプリ側の日付を過ぎても、ストアに発売日が入るまで発売予定にしておく期間
@@ -166,6 +173,15 @@ for gid, r in cat.items():
             g["d"], g["gd"] = min(gn.values()), 1
             if (r.get("gt") or "")[:10] == g["d"]:
                 g["rt"] = r["gt"][11:16]
+    sh = shown.get(gid) or {}
+    # 一度発売中になった作品は発売予定に戻さない。ただし、あとから先の発売日（ストアかアプリ）が入った作品は除く
+    # （日付が分からないうちに目印で発売中にしていた、まだ発売していない作品。例：Animal Shelter 2・Dragon Ruins II）
+    if sh.get("rel") and not (g["d"] and g["d"] > T):
+        g["rl"] = 1
+    if not g["d"] and sh.get("d") and (sh.get("rel") or sh["d"] >= T):  # 発売予定の作品に過ぎた日付を出すと紛らわしいので、そのときは出さない
+        g["d"], g["kd"] = sh["d"], 1  # ストアなどから日付が消えたので、前に出していた日付で出す（表示と並び順だけ）
+        if sh.get("rt"):
+            g["rt"] = sh["rt"]
     if r.get("rc"):
         g["rc"] = 1  # ストアに評価がある（発売済みの目印）
     if gid in force_rel:
@@ -201,13 +217,15 @@ PREVIEW = re.compile(r"game preview|ゲーム ?プレビュー", re.I)
 # src/template.html の released1 と同じ式（CLAUDE.md「発売中・発売予定の分け方」の 1→2→3 の順）。
 # 画面の発売中・発売予定はページを開いた時点で決まる。ここ（サイトを作った時点）の結果は、予約版を隠す・別エディションの目印に使うだけ
 def is_released(g):
+    if g.get("rl"):  # 一度発売中になった作品は発売中のまま
+        return True
     if g.get("sd"):  # ストアに発売日がある → その日時（日本時間）を過ぎ、価格（無料を含む）かゲームパスがあれば発売中
         due = g["d"] < T or (g["d"] == T and (g.get("rt") or "00:00") <= NOW_HM)
         return due and (g["d"] < APP_WAIT or g.get("pr") is not None or bool(g["gp"]))  # 最近の作品は価格が入るまで発売予定
     if g.get("gd"):  # ゲームパスの追加日を発売日にしている作品は、ゲームパスに入ったら発売中
         return bool(g["gp"])
-    if g["d"] and g["d"] >= APP_WAIT:  # ストアに日付がなく、アプリ・手動の日付がある（過ぎて30日以内も）→ ストアに日付が入るまで発売予定
-        return False
+    if g["d"] and g["d"] >= APP_WAIT and not g["gp"]:  # ストアに日付がなく、アプリ・手動の日付がある（過ぎて30日以内も）→ ストアに日付が入るまで発売予定
+        return False  # ただし、もうサブスク（ゲームパス・Ubisoft+ など）で遊べる作品は発売中（2026-12-09。ゲームパス版の商品など）
     # ストアに日付がない作品（古い作品・販売終了など）は、発売済みの目印があれば発売中
     return bool(g["gp"] or g.get("rc") or (g.get("pr") and g["pr"][0]) or PREVIEW.search(g["t"])
                 or not g["id"].startswith("9") or "XCloud" in g["pl"] or g.get("big") or g.get("rs"))
@@ -222,7 +240,8 @@ for g in games:
         continue
     # ストアの残骸：発売日（ストアかアプリ）を過ぎたのに、ストアページに自分の販売がなく（ほかの商品の販売だけ）価格もゲームパスもない（デラックス版の中身・販売の終わったセット版など）は表示しない
     # ゲームパスの印があっても、ストアに発売日がなくアプリの日付だけで、その日を過ぎても価格も自分の販売もないもの（ゲームパス版として先に作られた商品ページの残り。例：フリースタイルフットボール2）も表示しない
-    if g.get("np") and g["d"] and g["d"] < T and g.get("pr") is None and (not g["gp"] or (not g.get("sd") and not g.get("gd") and g["d"] >= APP_WAIT)):
+    # 一度サイトに出した作品（shown.json にある）は隠さない（2026-12-09、「一度載せたものを消すな」）
+    if g["id"] not in shown and g.get("np") and g["d"] and g["d"] < T and g.get("pr") is None and (not g["gp"] or (not g.get("sd") and not g.get("gd") and g["d"] >= APP_WAIT)):
         hidden += 1
         husk.append(g["t"])
         continue
@@ -235,11 +254,36 @@ for g in games:
         continue
     for base in rel_titles:
         if len(base) >= 6 and t != base and t.startswith(base) and EDITION.match(t[len(base):]):
-            g["rs"] = 1
+            g["rs"], g["sb"] = 1, 1  # sb：別エディションの推測だけで発売中（一度発売中の記憶には入れない）
             sib += 1
             break
 games = keep
 print("hidden (pre-orders, soundtracks, store husks):", hidden, "husks:", husk)
+# 一度出したものを覚える（毎日の更新で --remember を付けたときだけ保存）
+if REMEMBER:
+    stamp = f"{T} {NOW_HM}"
+    for g in games:
+        sh = shown.setdefault(g["id"], {})
+        if g["d"] and not g.get("kd"):
+            sh["d"] = g["d"]
+            if g.get("rt"):
+                sh["rt"] = g["rt"]
+            else:
+                sh.pop("rt", None)
+        if g["d"] and not g.get("kd") and g["d"] > T:
+            sh.pop("rel", None)  # 先の発売日が入った＝まだ発売していない。発売中の記憶は消す
+        elif not sh.get("rel") and not g.get("sb") and is_released(g):
+            sh["rel"] = stamp  # 別エディションの推測（sb）だけで発売中の作品は覚えない（推測が外れることがある。例：クレイジータクシー：ワールドツアー）
+        if not sh:
+            del shown[g["id"]]
+    save_json("shown.json", dict(sorted(shown.items())))
+    print("shown:", len(shown), "released:", sum(1 for v in shown.values() if v.get("rel")))
+# 「一度発売中」の印は、今の判定で発売予定になる作品にだけ残す（ページに送るデータを増やさないため）。sb はページでは使わない
+for g in games:
+    g.pop("sb", None)
+    if g.pop("rl", None) and not is_released(g):
+        g["rl"] = 1
+print("kept dates (store/app date gone):", sum(1 for g in games if g.get("kd")), "kept released:", sum(1 for g in games if g.get("rl")))
 print("dateless editions of released games:", sib)
 
 # 最初に読み込む分（直近2週間・発売予定）と、後から読み込む分に分ける

@@ -114,6 +114,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: python scripts/update_member.py
+      - name: 一度サイトに出した日付・発売中を覚える（data/shown.json。消えたり発売予定に戻ったりしないように）
+        if: inputs.skip_list != 'yes'
+        run: python scripts/build.py --remember
       - name: 一覧を保存
         if: inputs.skip_list != 'yes'
         run: sh scripts/commit_data.sh "一覧更新"
