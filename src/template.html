@@ -374,7 +374,7 @@ footer{margin-top:32px;font-size:11px;line-height:1.7;color:var(--muted);border-
         </div>
         <div class="opts">
           <label class="opt"><input type="checkbox" id="f-sale" data-f="sale"><span>セール中のみ</span></label>
-          <label class="opt"><input type="checkbox" id="f-member" data-f="member"><span>会員セールも含める</span></label>
+          <label class="opt"><input type="checkbox" id="f-member" data-f="member"><span>会員セール（ゲームパスなど）も含める</span></label>
           <label class="opt"><input type="checkbox" id="f-nofree" data-f="noFree"><span>無料ゲームを除外</span></label>
         </div>
       </fieldset>
@@ -674,7 +674,7 @@ function card(g){
     ...g.gp.map(x => `<span class="tag gp${SEL.gp.has(x) ? " sel" : ""}">${esc(x)}${g.gx && g.gx[x] ? `<span class="gx">${g.gx[x] === "soon" ? "まもなく終了" : `〜${+g.gx[x].slice(5,7)}/${+g.gx[x].slice(8,10)}`}</span>` : ""}</span>`),
     ...Object.entries(g.gn || {}).map(([x, d]) => `<span class="tag gp soon">${esc(x)}<span class="gn">${+d.slice(5,7)}/${+d.slice(8,10)}〜</span></span>`),
     hasTrial(g) ? `<span class="tag tr">無料体験版あり</span>` : "",  // どのタブでも出す（気づいてもらうため）
-    (m => m ? `<span class="tag mb" title="${esc(m.plans)}の会員向けセール">会員 -${m.off}%</span>` : "")(memberSale(g)),  // 会員だけの価格（どのタブでも出す）
+    (m => m ? `<span class="tag mb" title="${esc(m.plans)}の会員向けセール">${memberLabel(m.plans)} -${m.off}%</span>` : "")(memberSale(g)),  // 会員だけの価格（どのタブでも出す）
     g.pa ? `<span class="tag${SEL.pa ? " sel" : ""}">Play Anywhere</span>` : "",
     ...g.pl.filter(x => PL[x]).map(x => `<span class="tag${SEL.pl.has(x) ? " sel" : ""}">${PL[x]}</span>`),
     // コメントはほかのタグと性質が違うので、改行して最後に置く
@@ -690,7 +690,7 @@ function card(g){
     : `<a class="btn" href="${store(g.id)}" target="_blank" rel="noopener">公式ストアで見る</a>`;
   const detail = open ? `<div class="detail" id="detail-${g.id}">
       ${g.versions.some(v => v.raw.gu) ? `<p class="gu">※ストアのデータではゲームパスへの追加予定が入っていますが、まだ公式発表（Xbox Wire）で確認できていない情報です。参考程度にご覧ください。</p>` : ""}
-      ${(m => m ? `<p class="gu">会員セール（${esc(m.plans)}）：<b>${yen(m.now)}</b>（通常 ${yen(m.was)} から -${m.off}%）${m.end ? `${+m.end.slice(5,7)}/${+m.end.slice(8,10)} ${m.end.slice(11).replace(/^0/, "")}まで` : ""}。会員がサインインしたストアにだけ表示される価格です。</p>` : "")(memberSale(g))}
+      ${(m => m ? `<p class="gu">${memberLabel(m.plans)}セール（${esc(m.plans)}）：<b>${yen(m.now)}</b>（通常 ${yen(m.was)} から -${m.off}%）${m.end ? `${+m.end.slice(5,7)}/${+m.end.slice(8,10)} ${m.end.slice(11).replace(/^0/, "")}まで` : ""}。会員がサインインしたストアにだけ表示される価格です。</p>` : "")(memberSale(g))}
       ${hasTrial(g) ? `<p class="gu">この作品には無料体験版があります。本体やXboxアプリのストアページから遊べます（ウェブのストアページには表示されません）。</p>` : ""}
       ${descHtml(g)}
       ${g.lo ? `<p class="lo">ハコディグ記録上の最安値：<b>${yen(g.lo[0])}</b>（${g.lo[1].replace(/-/g, "/")}）</p>` : ""}
@@ -723,6 +723,8 @@ const memberSale = g => { let best = null; const now = NOW_JST();
     if (!best || m[0] < best.now) best = {now: m[0], was: m[1], off: m[2], end: m[3], start: m[4], plans: m[5]}; }
   return best; };
 const withMember = () => $("#f-member").checked;
+// 印の名前：Game Pass のプランは「ゲームパス会員」、EA Play・Ubisoft+ はそれぞれの名前（「会員」だけでは分かりにくいため。12/9）
+const memberLabel = plans => /Essential|Premium|Ultimate|Game Pass/.test(plans) ? "ゲームパス会員" : /EA Play/.test(plans) ? "EA Play会員" : /Ubisoft/.test(plans) ? "Ubisoft+会員" : "会員";
 // セールとして数えるか（「会員セールも含める」を選んだときは会員セールも）
 const saleNow = g => onSale(g) || (withMember() && !!memberSale(g));
 // 割引率（会員セールを含めるときは、会員価格のほうが大きければそちら）
