@@ -319,6 +319,8 @@ for b in load_json("big_sales.json", {}).get("sales", []):
     hit = [g["id"] for g in games if in_big(g, b)]
     if len(hit) >= 50:
         e = {"n": b["name"], "e": b["ends"], **{k: b[x] for k, x in (("p", "period"), ("f", "from"), ("t", "to"), ("s", "since"), ("u", "until")) if b.get(x)}}
+        if "tag" in b:
+            e["tag"] = b["tag"]  # 札の文字（"" なら札なし。公式の名前がないセールなど）
         if b.get("channel"):
             e["c"] = b["channel"]; bigout[b["channel"]] = sorted(set(bigout.get(b["channel"], [])) | set(hit))  # ページを開いたときに bigsale.json を1回だけ読む
         big.append(e); used.update(b["ends"])
