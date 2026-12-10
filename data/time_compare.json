@@ -17,6 +17,12 @@
   "store": "2026-12-08 00:00",
   "t": "Pizza Slice"
  },
+ "9MXZSG43RCRZ": {
+  "app": "2026-12-10 09:00",
+  "same": true,
+  "store": "2026-12-10 09:00",
+  "t": "Chopper Strike 2"
+ },
  "9N1FJXSWNK66": {
   "app": "2026-11-28 00:00",
   "same": true,
@@ -101,6 +107,12 @@
   "store": "2026-12-15 15:00",
   "t": "Pharmacy Store Simulator"
  },
+ "9NJ383M4K6ZL": {
+  "app": "2026-12-10 09:00",
+  "same": true,
+  "store": "2026-12-10 09:00",
+  "t": "Schedule I (ゲーム プレビュー)"
+ },
  "9NKCVNNQS028": {
   "app": "2026-12-04 00:00",
   "same": true,
@@ -178,6 +190,12 @@
   "same": true,
   "store": "2026-12-10 00:00",
   "t": "パーセルシミュレーター"
+ },
+ "9PD6PSWNF0F7": {
+  "app": "2026-12-17 15:00",
+  "same": true,
+  "store": "2026-12-17 15:00",
+  "t": "Fell & Sell"
  },
  "9PDZB0NQNJLX": {
   "app": "2026-12-03 09:00",
