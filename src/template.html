@@ -752,6 +752,7 @@ function inTab(g){
   const v = viewTab();
   if (v === "hid") return isHidden(g);
   if (isHidden(g)) return false;
+  if (g.dm && !released(g)) return false;  // 体験版の商品は、配信されて遊べるものだけ出す（どのタブ・検索でも。2026-12-14 ナヴェさんの決定）
   if (v === "fav") return isFav(g);
   if (FAVONLY && ME.user && !isFav(g)) return false;  // 「★ お気に入りのみ」
   if (BIG && !inBig(g, BIG)) return false;  // 大型セールを選んでいるとき
@@ -915,7 +916,7 @@ function counts(){
   $("#n-released").textContent = FULL ? DATA.filter(g => !g.dm && released(g)).length.toLocaleString("ja-JP") : "…";
   $("#n-upcoming").textContent = DATA.filter(g => !g.dm && !released(g)).length;
   $("#n-sale").textContent = FULL ? DATA.filter(g => !g.dm && saleNow(g)).length : "…";  // 「会員セールも含める」を選んでいれば会員セールも数える
-  $("#n-demo").textContent = FULL ? DATA.filter(g => g.dm || hasTrial(g)).length : "…";
+  $("#n-demo").textContent = FULL ? DATA.filter(g => (g.dm && released(g)) || hasTrial(g)).length : "…";
   $("#n-all").textContent = "";
   $("#n-fav").textContent = DATA.filter(g => !isHidden(g) && isFav(g)).length;
   $("#n-hid").textContent = DATA.filter(isHidden).length;
