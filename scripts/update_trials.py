@@ -29,7 +29,9 @@ def main():
     cat = load_jsonl("catalog.jsonl")
     old = load_json("trials.json", None)
     jst = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
-    full = old is None or len(old) < 5 or jst.weekday() == 6 or "--full" in sys.argv  # 初回（まだほとんど調べていない）も全作品
+    # 全作品を調べるのは、初回（trials.json がない）・日曜・--full のときだけ。ほかは新着だけ
+    # （2026-12-13 まで「5本未満なら初回扱い」で、安全装置で1本のまま止まっているため毎回1万6千本を調べていた。1回14分）
+    full = old is None or jst.weekday() == 6 or "--full" in sys.argv
     if full:
         todo = list(cat)
     else:

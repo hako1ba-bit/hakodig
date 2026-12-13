@@ -26,8 +26,10 @@ watch = [i for i, r in cat.items() if not r.get("pr") and (
          (not r.get("d") and (i in fs or today(-30) <= (app.get(i) or "0") <= today(1)))
          or (r.get("d") and today(-30) <= r["d"] <= today(1)))]  # 発売日が近い・過ぎたばかりなのに価格がない作品も
 # 全作品を少しずつ、確認日の古い順に確認し直す（アップデートで日本語が付いた作品などを拾う）
+# 未取得の作品があっても毎回進める（未取得の分は先に並ぶ）。2026-12-13 まで「未取得が1本でもあれば休む」になっていて、
+# 新しい作品が載る朝はほぼ毎回止まり、11日で一巡のはずが5〜6週間かかっていた（11/16 から確認し直していない作品が6,508本）
 done_q = set(watch + first + rest + refresh)
-rotate = sorted((i for i in det if i in cat and i not in done_q), key=lambda i: det[i].get("at", ""))[:args.rotate] if not missing else []
+rotate = sorted((i for i in det if i in cat and i not in done_q), key=lambda i: det[i].get("at", ""))[:args.rotate]
 ws = set(watch)
 queue = watch + [i for i in first + rest + refresh if i not in ws] + rotate
 print(f"details: {len(det)} done, {len(watch)} dateless to watch, {len(missing)} missing, {len(refresh)} to refresh, {len(rotate)} to recheck", flush=True)
