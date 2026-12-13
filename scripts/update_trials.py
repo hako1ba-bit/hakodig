@@ -64,14 +64,22 @@ def main():
                     except ValueError:
                         out[p["ProductId"]] = 1
                     break
-    # 安全装置：結果がおかしい（全作品の3％を超える、または前回から100本以上増えた）ときは保存しない。公開前に人が確かめる
-    prev = len(old or {})
-    if len(out) > len(cat) * 0.03 or len(out) - prev > 100:
-        print(f"::warning::無料体験版が {len(out)} 本（前回 {prev} 本）。多すぎるので保存しない。中身を確かめてから手で反映する")
-        save_json("trials_check.json", dict(sorted(out.items())))  # 確かめる用（サイトには使わない）
-        return
-    save_json("trials.json", dict(sorted(out.items())))
-    print(f"無料体験版：{len(out)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、失敗 {failed} 回）")
+    # 新しく見つかった作品は自動では載せない（2026-12-14 ナヴェさんの決定）。サインアウトした公式ストアの画面と照らし合わせて、
+    # 人が確かめてから trials.json に手で入れる。見つかった分は確かめる用の trials_check.json（サイトには使わない）に書くだけ。
+    # （12/13 の修正で平日は新着だけを調べるようになり、安全装置に掛からず Schedule I・No Ghosts に印が自動で付いたため）
+    # すでに載っている作品は、この回で無料体験版が見つからなかったら外す（取れなかった回の分は上で前の結果を残している）
+    found = dict(out)
+    new = {k: v for k, v in found.items() if k not in (old or {})}
+    keep = {k: v for k, v in found.items() if k in (old or {})}
+    if not full:  # 新着だけ調べた回は、調べていない作品の結果をそのまま残す
+        keep.update({k: v for k, v in (old or {}).items() if k not in todo})
+    if new:
+        chk = load_json("trials_check.json", {})
+        chk.update(new)
+        save_json("trials_check.json", dict(sorted(chk.items())))
+        print(f"::warning::無料体験版の候補が {len(new)} 本見つかった（自動では載せない。trials_check.json に追加）")
+    save_json("trials.json", dict(sorted(keep.items())))
+    print(f"無料体験版：{len(keep)}本（{'全作品' if full else '新着'} {len(todo)}本を確認、新しい候補 {len(new)} 本、失敗 {failed} 回）")
 
 
 if __name__ == "__main__":
