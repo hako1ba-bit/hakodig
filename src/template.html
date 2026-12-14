@@ -673,7 +673,7 @@ function card(g){
     g.versions.some(v => v.dl) ? `<span class="tag dlt" title="DLC・追加コンテンツあり">DLC ${Math.max(...g.versions.map(v => v.dl || 0))}</span>` : "",
     ...g.gp.map(x => `<span class="tag gp${SEL.gp.has(x) ? " sel" : ""}">${esc(x)}${g.gx && g.gx[x] ? `<span class="gx">${g.gx[x] === "soon" ? "まもなく終了" : `〜${+g.gx[x].slice(5,7)}/${+g.gx[x].slice(8,10)}`}</span>` : ""}</span>`),
     ...Object.entries(g.gn || {}).map(([x, d]) => `<span class="tag gp soon">${esc(x)}<span class="gn">${+d.slice(5,7)}/${+d.slice(8,10)}〜</span></span>`),
-    hasTrial(g) ? `<span class="tag tr">無料体験版あり</span>` : "",  // どのタブでも出す（気づいてもらうため）
+    hasTrial(g) ? `<span class="tag tr">無料試用版あり</span>` : "",  // どのタブでも出す（気づいてもらうため）
     (m => m ? `<span class="tag mb" title="${esc(m.plans)}の会員向けセール">${memberLabel(m.plans)} -${m.off}%</span>` : "")(memberSale(g)),  // 会員だけの価格（どのタブでも出す）
     g.pa ? `<span class="tag${SEL.pa ? " sel" : ""}">Play Anywhere</span>` : "",
     ...g.pl.filter(x => PL[x]).map(x => `<span class="tag${SEL.pl.has(x) ? " sel" : ""}">${PL[x]}</span>`),
@@ -691,7 +691,7 @@ function card(g){
   const detail = open ? `<div class="detail" id="detail-${g.id}">
       ${g.versions.some(v => v.raw.gu) ? `<p class="gu">※ストアのデータではゲームパスへの追加予定が入っていますが、まだ公式発表（Xbox Wire）で確認できていない情報です。参考程度にご覧ください。</p>` : ""}
       ${(m => m ? `<p class="gu">${memberLabel(m.plans)}セール（${esc(m.plans)}）：<b>${yen(m.now)}</b>（通常 ${yen(m.was)} から -${m.off}%）${m.end ? `${+m.end.slice(5,7)}/${+m.end.slice(8,10)} ${m.end.slice(11).replace(/^0/, "")}まで` : ""}。会員がサインインしたストアにだけ表示される価格です。</p>` : "")(memberSale(g))}
-      ${hasTrial(g) ? `<p class="gu">この作品には無料体験版があります。本体やXboxアプリのストアページから遊べます（ウェブのストアページには表示されません）。</p>` : ""}
+      ${hasTrial(g) ? `<p class="gu">この作品には無料試用版があります。ストアページの「入手／無料試用版」ボタンか「…」メニューの中から手に入れられます（購入済みのアカウントでは表示されません）。</p>` : ""}
       ${descHtml(g)}
       ${g.lo ? `<p class="lo">ハコディグ記録上の最安値：<b>${yen(g.lo[0])}</b>（${g.lo[1].replace(/-/g, "/")}）</p>` : ""}
       <div class="links">${links}</div>
