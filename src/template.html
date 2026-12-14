@@ -359,6 +359,7 @@ footer{margin-top:32px;font-size:11px;line-height:1.7;color:var(--muted);border-
           <label class="opt"><input type="checkbox" id="f-pa" data-f="pa"><span>Play Anywhere</span></label>
         </div>
         <div class="opts opts-sep">
+          <label class="opt"><input type="checkbox" id="f-trial" data-f="trial"><span>無料試用版あり</span></label>
           <label class="opt"><input type="checkbox" id="f-cm" data-f="hasCm"><span>コメントあり</span></label>
         </div>
       </fieldset>
@@ -611,6 +612,7 @@ function pass(g){
   if (f.pa && !g.pa) return false;
   if (f.sale && !saleNow(g)) return false;
   if (f.noFree && pr !== "free" && g.price && g.price.now === 0) return false;  // 「無料」を選んだときは効かせない（ボタンも隠れる）
+  if (f.trial && !hasTrial(g)) return false;  // 「無料試用版あり」（本編に無料試用版が付いている作品だけ。体験版の商品は入れない）
   if (f.hasCm && !CMN[g.id]) return false;
   if (f.leaving && !leaveDate(g)) return false;
   // 近日追加：プランを選んでいればそのプランへの追加予定、選んでいなければゲームパス（Essential〜PC Game Pass）への追加予定だけ。EA Play・Ubisoft+ はプランを選んだときだけ
@@ -673,7 +675,7 @@ function card(g){
     g.versions.some(v => v.dl) ? `<span class="tag dlt" title="DLC・追加コンテンツあり">DLC ${Math.max(...g.versions.map(v => v.dl || 0))}</span>` : "",
     ...g.gp.map(x => `<span class="tag gp${SEL.gp.has(x) ? " sel" : ""}">${esc(x)}${g.gx && g.gx[x] ? `<span class="gx">${g.gx[x] === "soon" ? "まもなく終了" : `〜${+g.gx[x].slice(5,7)}/${+g.gx[x].slice(8,10)}`}</span>` : ""}</span>`),
     ...Object.entries(g.gn || {}).map(([x, d]) => `<span class="tag gp soon">${esc(x)}<span class="gn">${+d.slice(5,7)}/${+d.slice(8,10)}〜</span></span>`),
-    hasTrial(g) ? `<span class="tag tr">無料試用版あり</span>` : "",  // どのタブでも出す（気づいてもらうため）
+    hasTrial(g) ? `<span class="tag tr${SEL.tr ? " sel" : ""}">無料試用版あり</span>` : "",  // どのタブでも出す（気づいてもらうため）
     (m => m ? `<span class="tag mb" title="${esc(m.plans)}の会員向けセール">${memberLabel(m.plans)} -${m.off}%</span>` : "")(memberSale(g)),  // 会員だけの価格（どのタブでも出す）
     g.pa ? `<span class="tag${SEL.pa ? " sel" : ""}">Play Anywhere</span>` : "",
     ...g.pl.filter(x => PL[x]).map(x => `<span class="tag${SEL.pl.has(x) ? " sel" : ""}">${PL[x]}</span>`),
@@ -819,7 +821,7 @@ let SORT_KEY = "";  // 並び順の選択肢を最後に作ったときの中身
 function render(){
   SEL = {gp: new Set([...document.querySelectorAll("input[data-gp]:checked")].map(i => i.dataset.gp)),
          pl: new Set([...document.querySelectorAll("input[data-pl]:checked")].map(i => i.dataset.pl)),
-         pa: !!document.querySelector("#f-pa:checked")};
+         pa: !!document.querySelector("#f-pa:checked"), tr: !!document.querySelector("#f-trial:checked")};
   const v = viewTab();
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab === v)));
   $("#f-sale").closest("label").hidden = v === "sale";  // セール中タブでは押しても変わらないので隠す（検索中は全作品が対象なので出す）
