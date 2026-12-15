@@ -220,7 +220,10 @@ DEMO_T = re.compile(r"体験版|デモ版|トライアル版|\bdemo\b|\bfree tri
 GPT = {"Essential", "Premium", "Ultimate", "PC Game Pass"}
 new_ids = [i for i in fresh if i not in cat]
 n_new = sum(1 for i in new_ids if not DEMO_T.search(fresh[i]["t"]))
-n_demo = sum(1 for i in new_ids if DEMO_T.search(fresh[i]["t"]))
+# 体験版は、その日に配信された（配信日が昨日〜今日の）ものだけタイトル付きで書く（2026-12-15 ナヴェさんの決定）。
+# 前から配信されていた体験版が今になって載ったもの・配信日のないもの・配信前のものは書かない（体験版タブには遊べるものだけ出る）
+new_demos = [i for i in new_ids if DEMO_T.search(fresh[i]["t"]) and today(-1) <= (fresh[i].get("d") or "")[:10] <= today()]
+n_demo = len(new_demos)
 n_sale = len(ss_new)
 # ゲームパス：初めて入った作品と、前からほかのプランに入っていて対象プランが増えた作品を分けて書く
 # （2026-12-09。Ultimate に入っていたユービーアイソフトの作品に PC Game Pass が加わったのを「6本追加」と書き、新しく入ったように読めたため）
@@ -236,7 +239,7 @@ for i, r in fresh.items():
         widened[k] = widened.get(k, 0) + 1
     else:
         n_gp += 1
-parts = [f"新しい作品を{n_new}本追加" if n_new else "", f"体験版を{n_demo}本追加" if n_demo else "",
+parts = [f"新しい作品を{n_new}本追加" if n_new else "", f"体験版 {n_demo}本：" + "、".join(fresh[i]["t"] for i in new_demos[:5]) + (f" ほか{n_demo - 5}本" if n_demo > 5 else "") if n_demo else "",
          f"セール開始 {n_sale}本" if n_sale else "", f"ゲームパスに{n_gp}本追加" if n_gp else ""]
 parts += [f"ほかのプランに入っていた{n}本が {k} にも追加" for k, n in widened.items()]
 parts = [x for x in parts if x]

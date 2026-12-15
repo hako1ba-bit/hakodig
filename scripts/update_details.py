@@ -77,10 +77,13 @@ for gid in queue:
             if rt:
                 rec["rt"] = rt
         old = det.get(gid) or {}
-        if not old.get("none") and old.get("pa") == 0 and rec["pa"] == 1:
+        # 「その日から対応した」と言えるのは、前回の確認が昨日か今日の作品だけ（2026-12-15 ナヴェさんの決定）。
+        # 確認し直しの間隔が空いていた作品（全作品の巡回で見つけた変化）は、いつ対応したか分からないので数えない
+        fresh_chk = (old.get("at") or "") >= today(-1)
+        if fresh_chk and not old.get("none") and old.get("pa") == 0 and rec["pa"] == 1:
             new_pa.append(gid)
         # 前回「ストアページに記載なし」だった作品は数えない（ストア側で一時的に記載が消えることがあり、誤って「新しく対応」と出さないため）
-        if old.get("lang") and rec["lang"] and not old.get("none"):
+        if fresh_chk and old.get("lang") and rec["lang"] and not old.get("none"):
             before = old["lang"]
             added = [k for k, x, y in zip(("音声", "UI", "字幕"), before, rec["lang"]) if y and not x]
             if added:
