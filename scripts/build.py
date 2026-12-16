@@ -33,6 +33,7 @@ GAMEPASS = ("Essential", "Premium", "Ultimate", "PC Game Pass")
 trials = load_json("trials.json", {})  # 無料体験版が付いている作品（update_trials.py）
 member = load_json("member.json", {})  # 会員向けセール（update_member.py）[会員価格, 通常価格, 割引率, 終了, 開始, 対象プラン]
 app_times = load_json("app_times.json", {})  # アプリ側の発売日時（日本時間 "YYYY-MM-DD HH:MM"）
+PREORDER = set(load_json("preorder.json", []))  # 予約注文中で発売日がない作品（update_dates.py）
 rel_dates = {k: v for k, v in load_json("release_dates.json", {}).items() if v >= APP_WAIT}
 
 # ---------- 英語タイトルのカタカナ読み ----------
@@ -176,7 +177,9 @@ for gid, r in cat.items():
     sh = shown.get(gid) or {}
     # 一度発売中になった作品は発売予定に戻さない。ただし、あとから先の発売日（ストアかアプリ）が入った作品は除く
     # （日付が分からないうちに目印で発売中にしていた、まだ発売していない作品。例：Animal Shelter 2・Dragon Ruins II）
-    if sh.get("rel") and not (g["d"] and g["d"] > T):
+    if gid in PREORDER and not g["d"]:
+        g["po"] = 1  # 予約注文中（発売日未定）。価格があっても発売予定（2026-12-17）
+    if sh.get("rel") and not (g["d"] and g["d"] > T) and not g.get("po"):
         g["rl"] = 1
     if not g["d"] and sh.get("d") and (sh.get("rel") or sh["d"] >= T):  # 発売予定の作品に過ぎた日付を出すと紛らわしいので、そのときは出さない
         g["d"], g["kd"] = sh["d"], 1  # ストアなどから日付が消えたので、前に出していた日付で出す（表示と並び順だけ）
@@ -224,6 +227,8 @@ def is_released(g):
         return due and (g["d"] < APP_WAIT or g.get("pr") is not None or bool(g["gp"]))  # 最近の作品は価格が入るまで発売予定
     if g.get("gd"):  # ゲームパスの追加日を発売日にしている作品は、ゲームパスに入ったら発売中
         return bool(g["gp"])
+    if g.get("po") and not g["gp"]:  # 予約注文中で発売日がない → 価格（予約の価格）があっても発売予定
+        return False
     if g["d"] and g["d"] >= APP_WAIT and not g["gp"]:  # ストアに日付がなく、アプリ・手動の日付がある（過ぎて30日以内も）→ ストアに日付が入るまで発売予定
         return False  # ただし、もうサブスク（ゲームパス・Ubisoft+ など）で遊べる作品は発売中（2026-12-09。ゲームパス版の商品など）
     # ストアに日付がない作品（古い作品・販売終了など）は、発売済みの目印があれば発売中
@@ -270,7 +275,7 @@ if REMEMBER:
                 sh["rt"] = g["rt"]
             else:
                 sh.pop("rt", None)
-        if g["d"] and not g.get("kd") and g["d"] > T:
+        if (g["d"] and not g.get("kd") and g["d"] > T) or g.get("po"):
             sh.pop("rel", None)  # 先の発売日が入った＝まだ発売していない。発売中の記憶は消す
         elif not sh.get("rel") and not g.get("sb") and is_released(g):
             sh["rel"] = stamp  # 別エディションの推測（sb）だけで発売中の作品は覚えない（推測が外れることがある。例：クレイジータクシー：ワールドツアー）
