@@ -836,7 +836,8 @@ function render(){
   // 並び順：その場面で使えるものだけを、種類ごとにまとめて出す（スマホは hidden の選択肢も灰色で出てしまうので作り直す）
   const gpSel = [...SEL.gp].some(x => x !== "EA Play" && x !== "Ubisoft+");  // ゲームパスのプラン（Essential〜PC Game Pass）を選んだとき
   const groups = [
-    ["発売日・価格", [["date", v === "sale" ? "セール開始が新しい順" : v === "demo" ? "配信日順" : "発売日順"], ["priceAsc", "価格の安い順"], ["priceDesc", "価格の高い順"]]],
+    ["発売日・価格", [["date", v === "sale" ? "セール開始が新しい順" : v === "demo" ? "配信日順" : "発売日順"], ["priceAsc", "価格の安い順"], ["priceDesc", "価格の高い順"],
+      ...(v === "sale" ? [["relNew", "発売日が新しい順"], ["relOld", "発売日が古い順"]] : [])]],  // セール中タブ・セールのボタンの中（2026-12-17 ナヴェさんの希望）
     ["セール", [["discount", "割引率の高い順"], ...(v === "sale" ? [["saleEnd", "セール終了が近い順"]] : [])]],
     ...($("#f-coming").checked ? [["ゲームパス近日追加", [["gpSoon", "配信予定日が近い順"]]]] : []),
     ...(gpSel ? [["ゲームパス", [["gpNew", "ゲームパス新着順"], ["leaving", "ゲームパス終了が近い順"]]]] : []),
@@ -869,6 +870,9 @@ function render(){
   const pv = (g, none) => g.price ? g.price.now : none;
   if (sort === "priceAsc") pool.sort((a,b) => pv(a, Infinity) - pv(b, Infinity) || byDate(a,b));
   else if (sort === "priceDesc") pool.sort((a,b) => pv(b, -1) - pv(a, -1) || byDate(a,b));
+  // 発売日の新しい順・古い順（セール中タブだけ）。日付のない作品はどちらでも最後
+  else if (sort === "relNew") pool.sort((a,b) => (!a.d - !b.d) || (b.d||"").localeCompare(a.d||"") || byDate(a,b));
+  else if (sort === "relOld") pool.sort((a,b) => (!a.d - !b.d) || (a.d||"").localeCompare(b.d||"") || byDate(a,b));
   else if (sort === "discount") pool.sort((a,b) => offOf(b) - offOf(a) || byDate(a,b));
   else if (sort === "favNew"){  // お気に入りに追加した新しい順（ME.favs は追加した順に並んでいる）
     const fi = new Map([...ME.favs].map((id, i) => [id, i]));
@@ -914,11 +918,11 @@ function render(){
   renderPager(pages, rows.length);
   let html = loading, last = null;
   for (const g of shown){
-    const saleEnd = v === "sale" && sort === "saleEnd";
-    if ((sort === "date" || saleEnd) && !byRel){
-      const key = saleEnd ? endKey(g) : v === "sale" ? (startKey(g) || "0000").slice(0, 10) : (g.d ? g.d.slice(0, v === "released" || v === "demo" ? 10 : 7) : released(g) ? "記載なし" : "未定");
+    const saleEnd = v === "sale" && sort === "saleEnd", relS = sort === "relNew" || sort === "relOld";
+    if ((sort === "date" || saleEnd || relS) && !byRel){
+      const key = relS ? (g.d ? g.d.slice(0, 7) : "記載なし") : saleEnd ? endKey(g) : v === "sale" ? (startKey(g) || "0000").slice(0, 10) : (g.d ? g.d.slice(0, v === "released" || v === "demo" ? 10 : 7) : released(g) ? "記載なし" : "未定");
       if (key !== last){
-        const label = saleEnd
+        const label = relS ? (key === "記載なし" ? "発売日の記載なし" : key.replace("-", "年") + "月") : saleEnd
           ? (key.startsWith("9999") ? "終了日の記載なし" : `${+key.slice(5,7)}/${+key.slice(8,10)} までのセール`)
           : v === "sale" ? (key === "0000" ? "それより前から続いているセール" : key === TODAY ? "今日からのセール" : `${+key.slice(5,7)}/${+key.slice(8,10)} からのセール`)
           : key === "未定" ? "発売日未定" : key === "記載なし" ? "発売日の記載なし" : (v === "released" || v === "demo" ? fmtDate(key) : key.replace("-", "年") + "月");
