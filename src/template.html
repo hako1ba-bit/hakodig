@@ -1,4 +1,5 @@
 <title>ハコディグ</title>
+<script>/* 季節の背景：日本時間で期間を判定（クリスマス＝2026/12/16〜12/31。お正月は 1/1 0:00 から、画像が届いたら追加） */(function(){var n=Date.now(),S=[["s-xmas","2026-12-16T00:00:00+09:00","2027-01-01T00:00:00+09:00"]];for(var i=0;i<S.length;i++)if(n>=Date.parse(S[i][1])&&n<Date.parse(S[i][2]))document.documentElement.classList.add(S[i][0])})()</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Train+One&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -21,6 +22,9 @@ body{background:radial-gradient(1200px 500px at 85% -10%,#0f2a1d 0%,transparent 
 /* 背景画像（PC・スマホ共通の1枚）：雰囲気づけだけ。暗く重ねて情報の見やすさを優先。固定はiOSでも効くよう疑似要素で */
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,17,13,.9),rgba(8,17,13,.8) 260px,rgba(8,17,13,.84)),url(assets/bg.webp) center top/cover no-repeat,var(--bg)}
 @media (max-width:760px){body::before{background:linear-gradient(rgba(8,17,13,.9),rgba(8,17,13,.8) 300px,rgba(8,17,13,.84)),url(assets/bg.webp) center top/cover no-repeat,var(--bg)}}
+/* 季節の背景（2026-12-16〜）：<head> の小さなスクリプトが、ページを開いた時点の日本時間で html に class を付ける。PCはブラウザ用（横長）、スマホ幅はスマホ用（縦長）。付いた class の画像だけ読み込まれる */
+html.s-xmas body::before{background:linear-gradient(rgba(8,17,13,.9),rgba(8,17,13,.8) 260px,rgba(8,17,13,.84)),url(assets/bg-xmas-pc.webp) center top/cover no-repeat,var(--bg)}
+@media (max-width:760px){html.s-xmas body::before{background:linear-gradient(rgba(8,17,13,.9),rgba(8,17,13,.8) 300px,rgba(8,17,13,.84)),url(assets/bg-xmas-sp.webp) center top/cover no-repeat,var(--bg)}}
 .wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding-bottom:16px;border-bottom:1px solid var(--line);box-shadow:0 1px 0 var(--glow)}
 h1{font-family:var(--f-logo);font-weight:400;font-size:clamp(45px,9vw,63px);line-height:1.15;margin:0;letter-spacing:.02em;text-wrap:balance}
