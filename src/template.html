@@ -882,7 +882,10 @@ function render(){
   else pool.sort(byDate);
   // 検索語があるときは、一致の度合いが高い作品を先に出す（価格順などを選んだときはその順を優先）
   const qn = norm($("#q").value.trim());
-  const byRel = qn && sort === "date";
+  // メーカー名での検索（タイトルより販売元で当たる作品のほうが多い）は、一致の度合いを使わず発売日順のまま（2026-12-16 ナヴェさんの指摘：
+  // 「カプコン」で検索すると、タイトルに「カプコン」が入った作品が先に並び、新しい順になっていなかった）
+  const pubQ = qn && (() => { let t = 0, p = 0; for (const g of pool){ if (normT(g).includes(qn) || normE(g).includes(qn)) t++; else if (hitPub(g, qn)) p++; } return p > t; })();
+  const byRel = qn && sort === "date" && !pubQ;
   if (byRel){
     const score = new Map(pool.map(g => [g, relevance(g, qn)]));
     // 同じくらい一致するときは、体験版を後ろに、エディション違いより本編（同じ名前で始まる短い方）を先に
