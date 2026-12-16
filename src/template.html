@@ -1,5 +1,5 @@
 <title>ハコディグ</title>
-<script>/* 季節の背景：日本時間で期間を判定（クリスマス＝2026/12/16〜12/31、お正月＝2027/1/1 0:00〜。終わりの日を空にすると、次に変えるまで出し続ける） */(function(){var n=Date.now(),S=[["s-xmas","2026-12-16T00:00:00+09:00","2027-01-01T00:00:00+09:00"],["s-ny","2027-01-01T00:00:00+09:00",""]];for(var i=0;i<S.length;i++)if(n>=Date.parse(S[i][1])&&(!S[i][2]||n<Date.parse(S[i][2])))document.documentElement.classList.add(S[i][0])})()</script>
+<script>/* 季節の背景：日本時間で期間を判定（クリスマス＝2026/12/16〜12/31、お正月＝2027/1/1 0:00〜1/31。終わりの日を空にすると、次に変えるまで出し続ける） */(function(){var n=Date.now(),S=[["s-xmas","2026-12-16T00:00:00+09:00","2027-01-01T00:00:00+09:00"],["s-ny","2027-01-01T00:00:00+09:00","2027-02-01T00:00:00+09:00"]];for(var i=0;i<S.length;i++)if(n>=Date.parse(S[i][1])&&(!S[i][2]||n<Date.parse(S[i][2])))document.documentElement.classList.add(S[i][0])})()</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Train+One&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
