@@ -821,9 +821,9 @@ document.addEventListener("click", e => {
   const s = BIGV[+b.dataset.big];
   if (BIG === s) BIG = null; else { BIG = s; tab = "sale"; $("#q").value = ""; lastQ = ""; }
   page = 1; refresh();
-  // セールのボタンを押したら、そのセールの中を発売日の新しい順に（同じ月の中は割引率の高い順）。外したらセール開始が新しい順に戻す
-  // （1つのセールの中は開始日がほぼ同じで、セール開始順では並びに意味がないため。2026-12-17 ナヴェさんの希望）
-  const want = BIG ? "relNew" : "date";
+  // セールのボタンを押したら、そのセールの中を割引率の高い順に。「発売日が新しい順」にも切り替えられる（新作がどのくらいセールになっているかを見るため）。
+  // 外したらセール開始が新しい順に戻す（1つのセールの中は開始日がほぼ同じで、セール開始順では並びに意味がないため。2026-12-17 ナヴェさんの希望）
+  const want = BIG ? "discount" : "date";
   if ($("#sort").value !== want && [...$("#sort").options].some(o => o.value === want)){ $("#sort").value = want; refresh(); }
   if (BIG && b.closest("#bs-top")) document.querySelector(".tabs").scrollIntoView({behavior: "smooth"});  // スマホ：一覧のほうへ
 });
