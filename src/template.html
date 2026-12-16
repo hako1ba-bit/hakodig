@@ -870,9 +870,9 @@ function render(){
   const pv = (g, none) => g.price ? g.price.now : none;
   if (sort === "priceAsc") pool.sort((a,b) => pv(a, Infinity) - pv(b, Infinity) || byDate(a,b));
   else if (sort === "priceDesc") pool.sort((a,b) => pv(b, -1) - pv(a, -1) || byDate(a,b));
-  // 発売日の新しい順・古い順（セール中タブだけ）。日付のない作品はどちらでも最後
-  else if (sort === "relNew") pool.sort((a,b) => (!a.d - !b.d) || (b.d||"").localeCompare(a.d||"") || byDate(a,b));
-  else if (sort === "relOld") pool.sort((a,b) => (!a.d - !b.d) || (a.d||"").localeCompare(b.d||"") || byDate(a,b));
+  // 発売日の新しい順・古い順（セール中タブだけ）。月ごとにまとめ、同じ月の中は割引率の高い順（2026-12-17 ナヴェさんの希望）。日付のない作品はどちらでも最後
+  else if (sort === "relNew" || sort === "relOld"){ const m = g => (g.d || "").slice(0, 7), dir = sort === "relNew" ? -1 : 1;
+    pool.sort((a,b) => (!a.d - !b.d) || dir * m(a).localeCompare(m(b)) || (offOf(b) - offOf(a)) || dir * (a.d||"").localeCompare(b.d||"") || byDate(a,b)); }
   else if (sort === "discount") pool.sort((a,b) => offOf(b) - offOf(a) || byDate(a,b));
   else if (sort === "favNew"){  // お気に入りに追加した新しい順（ME.favs は追加した順に並んでいる）
     const fi = new Map([...ME.favs].map((id, i) => [id, i]));
