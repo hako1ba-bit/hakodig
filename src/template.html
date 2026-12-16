@@ -886,6 +886,12 @@ function render(){
   // 「カプコン」で検索すると、タイトルに「カプコン」が入った作品が先に並び、新しい順になっていなかった）
   const pubQ = qn && (() => { let t = 0, p = 0; for (const g of pool){ if (normT(g).includes(qn) || normE(g).includes(qn)) t++; else if (hitPub(g, qn)) p++; } return p > t; })();
   const byRel = qn && sort === "date" && !pubQ;
+  // 発売日順で検索したときは、発売日未定（まだ日付のない発売前の作品）を一番上に出す（2026-12-16 ナヴェさんの決定「未来の商品だし」）。
+  // そのあとは新しい順（先の発売日→発売済み）、最後に「発売日の記載なし」（発売済み）
+  if (qn && sort === "date" && !byRel){
+    const tbd = g => !g.d && !released(g);
+    pool.sort((a,b) => tbd(b) - tbd(a) || byDate(a,b));
+  }
   if (byRel){
     const score = new Map(pool.map(g => [g, relevance(g, qn)]));
     // 同じくらい一致するときは、体験版を後ろに、エディション違いより本編（同じ名前で始まる短い方）を先に
