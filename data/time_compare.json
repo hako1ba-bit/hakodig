@@ -17,6 +17,12 @@
   "store": "2026-12-08 00:00",
   "t": "Pizza Slice"
  },
+ "9MWMNGMBKC6M": {
+  "app": "2027-01-19 01:00",
+  "same": true,
+  "store": "2027-01-19 01:00",
+  "t": "Curse of the Crimson Stag - Deluxe Edition"
+ },
  "9MXK2BDBF8HS": {
   "app": "2026-12-16 03:00",
   "same": true,
@@ -28,6 +34,12 @@
   "same": true,
   "store": "2026-12-10 09:00",
   "t": "Chopper Strike 2"
+ },
+ "9MZNNZSZ06SJ": {
+  "app": "2026-12-16 18:00",
+  "same": true,
+  "store": "2026-12-16 18:00",
+  "t": "Fiesta Online (Game Preview)"
  },
  "9N1FJXSWNK66": {
   "app": "2026-11-28 00:00",
@@ -160,6 +172,12 @@
   "same": true,
   "store": "2026-12-10 09:00",
   "t": "Schedule I (ゲーム プレビュー)"
+ },
+ "9NJ95PDLR0GK": {
+  "app": "2027-01-19 01:00",
+  "same": true,
+  "store": "2027-01-19 01:00",
+  "t": "Curse of the Crimson Stag"
  },
  "9NKCVNNQS028": {
   "app": "2026-12-04 00:00",
