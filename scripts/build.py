@@ -347,7 +347,10 @@ if str(wk) >= WEEKLY_FROM:
                     "e": [], "p": f"{wk.month}/{wk.day}〜"})
 for e, n in ends.most_common():
     if n >= 400 and e not in used:
-        big.append({"n": f"{int(e[:2])}/{int(e[3:5])}までの大型セール", "e": [e]})
+        big.append({"n": f"{int(e[:2])}/{int(e[3:5])}までの大型セール", "e": [e],
+                    "_s": max((g.get("ss") or "")[:10] for g in games if g.get("pr") and g["pr"][2] and g["pr"][3] == e)})
+# ボタンは新しく始まったセールを上に（2026-12-17 ナヴェさんの決定）。開始＝from の日付・since（今週のセールは週の火曜）・自動のまとまりは中の作品のいちばん新しいセール開始日
+big.sort(key=lambda b: b.pop("_s", None) or (b.get("f") or "")[:10] or b.get("s") or "", reverse=True)
 
 t = open(os.path.join(ROOT, "src", "template.html"), encoding="utf-8").read()
 t = (t.replace("__DATA__", dump(first)).replace("__ALIASES__", dump(aliases)).replace("__PUBS__", dump(load_json("publishers.json", [])))
