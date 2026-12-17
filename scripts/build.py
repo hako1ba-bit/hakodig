@@ -315,8 +315,8 @@ def in_big(g, b):  # 公式ページ（channel）に載っている作品。chan
     ss = (g.get("ss") or "0000")[:10]  # 日付だけで比べる（後ろの b, c… は同じ日の何回目の更新か）
     if not (b.get("since", "0000") <= ss <= b.get("until", "9999")):
         return False
-    if b.get("channel"):
-        return g["id"] in chset.get(b["channel"], set())
+    if b.get("channel") and b["channel"] in chset:  # 公式ページの作品をまだ取っていない間は、終了日と開始日で選ぶ（ボタンが消えないように）
+        return g["id"] in chset[b["channel"]]
     return g["pr"][3] in b["ends"]
 chset = {k: set(v) for k, v in big_ids.items()}
 big, used, bigout = [], set(), {}
@@ -326,7 +326,7 @@ for b in load_json("big_sales.json", {}).get("sales", []):
         e = {"n": b["name"], "e": b["ends"], **{k: b[x] for k, x in (("p", "period"), ("f", "from"), ("t", "to"), ("s", "since"), ("u", "until")) if b.get(x)}}
         if "tag" in b:
             e["tag"] = b["tag"]  # 札の文字（"" なら札なし。公式の名前がないセールなど）
-        if b.get("channel"):
+        if b.get("channel") and b["channel"] in chset:
             e["c"] = b["channel"]; bigout[b["channel"]] = sorted(set(bigout.get(b["channel"], [])) | set(hit))  # ページを開いたときに bigsale.json を1回だけ読む
         big.append(e); used.update(b["ends"])
 with open(os.path.join(OUT, "bigsale.json"), "w", encoding="utf-8") as f:
