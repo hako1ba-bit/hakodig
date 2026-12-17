@@ -158,10 +158,13 @@ async function full(env, table, uid) {
 async function currentUser(req, env) {
   const token = cookies(req)["__Host-hd_sid"];
   if (!token) return null;
+  const hash = await sha256(token);
   const u = await env.DB.prepare(
-    "SELECT u.id, u.nick, u.admin, u.banned FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ? AND s.expires_at > ?"
-  ).bind(await sha256(token), Date.now()).first();
-  return u && !u.banned ? u : null;
+    "SELECT u.id, u.nick, u.admin, u.banned, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ? AND s.expires_at > ?"
+  ).bind(hash, Date.now()).first();
+  if (!u || u.banned) return null;
+  u.token = token; u.hash = hash;
+  return u;
 }
 
 // ---------- API ----------
@@ -189,7 +192,8 @@ async function api(req, env, url) {
       "SELECT c.id, c.body, c.updated_at AS at, u.nick, u.admin AS staff, c.user_id = ? AS mine FROM comments c JOIN users u ON u.id = c.user_id " +
       "WHERE c.game_id = ? AND c.hidden = 0 AND u.banned = 0 ORDER BY c.updated_at DESC LIMIT 200"
     ).bind(me ? me.id : "", g).all();
-    return json({ comments: results.map(r => ({ ...r, mine: !!r.mine, staff: !!r.staff })) });
+    // me：この問い合わせでログインが有効だったか（ページ側で、ログインが切れたことに気づくため）
+    return json({ me: !!me, comments: results.map(r => ({ ...r, mine: !!r.mine, staff: !!r.staff })) });
   }
   if (p === "/api/comment-counts" && m === "GET") {
     const { results } = await env.DB.prepare(
@@ -212,12 +216,20 @@ async function api(req, env, url) {
   if (p === "/api/me") {
     if (!me) return json({ guest: true, login: ready(env) });
     const out = { nick: me.nick, admin: !!me.admin };
+    // 使っている間はログインを延ばす（ページを開くたび、前に延ばしてから1日以上たっていれば、その時から30日に）。
+    // 2026-12-17：ログインから30日で切れ、開いたままのページでは「ログイン中」に見えるのに自分のコメントに編集・削除が出なかった
+    let extra = {};
+    const until = Date.now() + SESSION_DAYS * 864e5;
+    if (until - me.expires_at > 864e5) {
+      await env.DB.prepare("UPDATE sessions SET expires_at = ? WHERE hash = ?").bind(until, me.hash).run();
+      extra = { "set-cookie": setCookie("__Host-hd_sid", me.token, SESSION_DAYS * 86400) };
+    }
     if (me.admin) {
       // 未対応の通報（表示中のコメント・利用停止していない人）の件数
       const r = await env.DB.prepare("SELECT COUNT(DISTINCT r.comment_id) AS n FROM reports r JOIN comments c ON c.id = r.comment_id JOIN users u ON u.id = c.user_id WHERE c.hidden = 0 AND u.banned = 0").first();
       out.reports = r ? r.n : 0;
     }
-    return json(out);
+    return json(out, 200, extra);
   }
   if (!me) return json({ error: "ログインしてください" }, 401);
 

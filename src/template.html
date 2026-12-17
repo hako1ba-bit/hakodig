@@ -1073,6 +1073,7 @@ async function api(path, opt = {}){
   const r = await fetch(path, {method: opt.method || "GET", credentials: "same-origin",
     headers: opt.body ? {"content-type": "application/json"} : {}, body: opt.body ? JSON.stringify(opt.body) : undefined});
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && ME.user) loginExpired();
   if (!r.ok) throw new Error(j.error || "エラーが起きました。時間をおいて試してください");
   return j;
 }
@@ -1108,6 +1109,15 @@ function acctHtml(){
       <button type="button" data-act="logout">ログアウト</button>
       <button type="button" data-act="delete" class="danger">退会する</button>
     </div>`;
+}
+// ページを開いたままログインの期限が切れたとき（2026-12-17：自分のコメントに編集・削除が出ず、通報だけ出ていた）。
+// ログイン前の表示に戻し、もう一度ログインしてもらう
+function loginExpired(){
+  if (!ME.user) return;
+  ME.user = null; ME.favs = new Set(); ME.hides = new Set(); ME.snaps = {};
+  Object.keys(CM).forEach(k => delete CM[k]);
+  drawAcct(); counts(); render();
+  toast("ログインの期限が切れました。もう一度ログインしてください");
 }
 function drawAcct(){ $("#acct").innerHTML = acctHtml(); }
 function openDlg(html){ const d = $("#dlg"); $("#dlg-body").innerHTML = html; if (!d.open) d.showModal(); }
@@ -1205,7 +1215,7 @@ function cmHtml(g){
   const c = CM[g.id];
   if (c === undefined){
     CM[g.id] = null;
-    api("/api/comments?g=" + g.id).then(r => { CM[g.id] = r.comments; CMN[g.id] = r.comments.length; render(); }).catch(() => { CM[g.id] = []; render(); });
+    api("/api/comments?g=" + g.id).then(r => { if (ME.user && r.me === false){ loginExpired(); return; } CM[g.id] = r.comments; CMN[g.id] = r.comments.length; render(); }).catch(() => { CM[g.id] = []; render(); });
   }
   const list = !c ? `<p class="cm-none">読み込み中…</p>` : !c.length ? `<p class="cm-none">まだコメントはありません。</p>`
     : c.map(x => `<div class="cm-item"><p class="cm-body">${esc(x.body)}</p><p class="cm-meta">${esc(x.nick)}${x.staff ? `<span class="staff">運営</span>` : ""} ・ ${x.at.slice(0,10).replace(/-/g, "/")}${
