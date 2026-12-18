@@ -748,6 +748,13 @@ const NOW_JST = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 1
 // 本編に無料体験版（トライアル）があり、ストアで公開済み（公開日時を過ぎた）。本編が発売前でも、体験版が公開済みなら出す
 const trialOpen = r => r && r.tr && (r.tr === 1 || r.tr <= NOW_JST());
 const hasTrial = g => g.versions ? g.versions.some(v => trialOpen(v.raw)) : trialOpen(g);
+// 体験版タブの配信日。体験版の商品はその発売日。本編の無料試用版は、試用版が配信された日（trials.json の日時）、
+// 分からなければ試用版が付いている版の発売日（まとめたカードの新しいエディションの日付にしない）。2026-12-18 ナヴェさんの指摘：
+// AKIBA LOST（12/3発売）がデジタルデラックス（12/17）の日付で、体験版タブの今日の位置に出ていた
+const demoDay = g => { if (g.dm) return g.d || "";
+  let k = ""; for (const v of (g.versions || [{ raw: g }])){ const r = v.raw; if (!trialOpen(r)) continue;
+    const d = typeof r.tr === "string" ? r.tr.slice(0, 10) : (r.d || ""); if (d && (!k || d < k)) k = d; }
+  return k || g.d || ""; };
 const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 // rl＝一度発売中になった作品（build.py の shown.json）。発売予定に戻さない（2026-12-09〜）
 const released1 = g => g.rl ? true : g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
@@ -864,6 +871,7 @@ function render(){
   const startKey = g => { const m = mbOnly(g); return m ? m.start.slice(0, 10) : (g.ss || ""); };
   const byEnd = (a,b) => endKey(a).localeCompare(endKey(b)) || (offOf(b) - offOf(a));
   const byDate = (a,b) => v === "sale" ? startKey(b).localeCompare(startKey(a)) || (offOf(b) - offOf(a))
+    : v === "demo" ? demoDay(b).localeCompare(demoDay(a)) || (b.fs || "").localeCompare(a.fs || "")
     : v === "upcoming" ? (a.d||"9999").localeCompare(b.d||"9999")
     : (b.d||"0000").localeCompare(a.d||"0000") || (!a.d && !b.d ? released(b) - released(a) : 0)  // 日付なしは「記載なし（発売済み）」→「未定」の順
       || (b.fs || "").localeCompare(a.fs || "");  // 同じ日付なら、あとからハコディグに載ったものを上に
@@ -924,7 +932,7 @@ function render(){
   for (const g of shown){
     const saleEnd = v === "sale" && sort === "saleEnd", relS = sort === "relNew" || sort === "relOld";
     if ((sort === "date" || saleEnd || relS) && !byRel){
-      const key = relS ? (g.d ? g.d.slice(0, 7) : "記載なし") : saleEnd ? endKey(g) : v === "sale" ? (startKey(g) || "0000").slice(0, 10) : (g.d ? g.d.slice(0, v === "released" || v === "demo" ? 10 : 7) : released(g) ? "記載なし" : "未定");
+      const key = relS ? (g.d ? g.d.slice(0, 7) : "記載なし") : saleEnd ? endKey(g) : v === "sale" ? (startKey(g) || "0000").slice(0, 10) : v === "demo" ? (demoDay(g) || "記載なし") : (g.d ? g.d.slice(0, v === "released" ? 10 : 7) : released(g) ? "記載なし" : "未定");
       if (key !== last){
         const label = relS ? (key === "記載なし" ? "発売日の記載なし" : key.replace("-", "年") + "月") : saleEnd
           ? (key.startsWith("9999") ? "終了日の記載なし" : `${+key.slice(5,7)}/${+key.slice(8,10)} までのセール`)
