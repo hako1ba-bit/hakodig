@@ -57,10 +57,27 @@ def compact(p):
 
 # 1. 全作品の一覧（発売日の新しい順）
 fresh = {}
-for ps, ch in browse(tag="hakosearchList"):
-    for p in ps:
-        fresh[p["productId"]] = compact(p)
-print("list:", len(fresh), "/ store says", ch.get("totalItems"), flush=True)
+# 2026-12-19：ストアの一覧が毎回同じところ（取り始めて約10分、全体の3分の1ほど）で HTTP 500 を返し続け、
+# 朝の更新が4回止まった（特定のページが壊れているとみられる）。止まったら、並び順を変えて残りを取る。
+# 壊れたページの作品だけ取れないが、取れなかった作品は「一覧から消えた作品」の扱い（下の5。前の情報を残す）になる
+total, done = None, False
+for k, (sort, tries) in enumerate((("ReleaseDate desc", 6), ("Title Asc", 4), ("Title Desc", 4))):
+    before = len(fresh)
+    try:
+        for n, (ps, ch) in enumerate(browse(sort=sort, tag="hakosearchList" if k == 0 else f"hakosearchList{k}", tries=tries), 1):
+            total = ch.get("totalItems") or total
+            for p in ps:
+                fresh.setdefault(p["productId"], compact(p))
+            if n % 50 == 0:
+                print(f"  {sort}: {n} pages, {len(fresh)} items", flush=True)
+        done = True
+    except RuntimeError as e:
+        print(f"list stopped ({sort}): {e} -> {len(fresh) - before} items in this pass", flush=True)
+    if done or (total and len(fresh) >= 0.995 * total):
+        break
+print("list:", len(fresh), "/ store says", total, "" if done else "(一部取れず)", flush=True)
+if not fresh:
+    raise SystemExit("一覧が1本も取れなかった")
 
 # 1b. 体験版（一覧には載らないので、ストア検索で集める）
 DEMO = re.compile(r"体験版|デモ版|トライアル版|\bdemo\b|\bfree trial\b", re.I)

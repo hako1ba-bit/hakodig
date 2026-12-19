@@ -52,7 +52,7 @@ def http(url, data=None, headers=None, tries=5):
     raise RuntimeError("failed: " + url)
 
 
-def browse(filters=None, loc="ja-JP", sort="ReleaseDate desc", tag="hakosearch"):
+def browse(filters=None, loc="ja-JP", sort="ReleaseDate desc", tag="hakosearch", tries=10):
     """ストアの一覧APIを最後までページ送りし、1ページごとに (作品リスト, チャンネル) を返す"""
     f = {"orderby": {"id": "orderby", "choices": [{"id": sort}]}}
     f.update(filters or {})
@@ -65,7 +65,7 @@ def browse(filters=None, loc="ja-JP", sort="ReleaseDate desc", tag="hakosearch")
         # 一覧は途中で止まると全部やり直しになるので、ほかより粘る（10回・合わせて約9分。2026-12-19 朝、ストアが HTTP 500 を
         # 返し続け、5回・約2分半のやり直しでは足りず、4:17・7:45・8:03 の更新が一覧の途中で止まった）
         j = json.loads(http(BROWSE.format(loc=loc), body,
-                            {"content-type": "application/json", "x-ms-api-version": "1.1", "ms-cv": f"{tag}.{n}"}, tries=10))
+                            {"content-type": "application/json", "x-ms-api-version": "1.1", "ms-cv": f"{tag}.{n}"}, tries=tries))
         ch = list(j["channels"].values())[0]
         yield j.get("productSummaries") or [], ch
         ct = ch.get("encodedCT")
