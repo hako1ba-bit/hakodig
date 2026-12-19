@@ -1,0 +1,757 @@
+[
+ {
+  "at": "2026-12-19 12:22",
+  "got": 16052,
+  "skipped": [
+   {
+    "id": "9MSX92HHMF1W",
+    "t": "The Good Life Demo"
+   },
+   {
+    "id": "9MVGXWFJDS39",
+    "t": "Call of the Elder Gods Demo"
+   },
+   {
+    "id": "9MVHWTRSV1VN",
+    "t": "Breathedge 2"
+   },
+   {
+    "id": "9MVZ6T43C37V",
+    "t": "Road Truckers: New Beginning"
+   },
+   {
+    "id": "9MWF6TFTL7TZ",
+    "t": "Energy Cycle Edge (Demo)"
+   },
+   {
+    "id": "9MWRR9HB4JSH",
+    "t": "Steel Racer"
+   },
+   {
+    "id": "9MXKDP89381L",
+    "t": "Tales of Arise Demo Version (Xbox One)"
+   },
+   {
+    "id": "9MZ7G5CM4R5D",
+    "t": "REPLACED Demo"
+   },
+   {
+    "id": "9MZ8QNTNM44X",
+    "t": "Tetragon Demo"
+   },
+   {
+    "id": "9MZBPNSLXCG6",
+    "t": "The Eternal Life of Goldman Demo"
+   },
+   {
+    "id": "9MZGSDHQH3C0",
+    "t": "ChainStaff Demo"
+   },
+   {
+    "id": "9MZQR8317S3B",
+    "t": "Slay The Spire"
+   },
+   {
+    "id": "9N0L9T7QVBZH",
+    "t": "Cowboy Life Demo"
+   },
+   {
+    "id": "9N0M09FTLZPF",
+    "t": "ラスティッド・モス"
+   },
+   {
+    "id": "9N0WBT0D3C1G",
+    "t": "リック・ヘンダーソン"
+   },
+   {
+    "id": "9N103L6KVX63",
+    "t": "リーチフォーザーヘブン"
+   },
+   {
+    "id": "9N1NBJNDD08J",
+    "t": "Commandos 3 - HD Remaster"
+   },
+   {
+    "id": "9N1PQWZK8DD6",
+    "t": "モンスター・トランポリン"
+   },
+   {
+    "id": "9N1TC30FZTLT",
+    "t": "Relooted Demo"
+   },
+   {
+    "id": "9N1VPF0Z0SN4",
+    "t": "Ars Fabulae Demo"
+   },
+   {
+    "id": "9N28H0PPWW96",
+    "t": "Colossal Cave Demo"
+   },
+   {
+    "id": "9N2ZVJLCWMF5",
+    "t": "Kooeh: A Timeless Delight Demo"
+   },
+   {
+    "id": "9N39THQBZPJJ",
+    "t": "Blades of Fire 体験版"
+   },
+   {
+    "id": "9N3B29MCTDQR",
+    "t": "Booom-Slang! (Preview Demo)"
+   },
+   {
+    "id": "9N3L5FF8M6SW",
+    "t": "レッド・デッド・オンライン"
+   },
+   {
+    "id": "9N3RMJ3N89S4",
+    "t": "OCTOPATH TRAVELER 0 Prologue Demo"
+   },
+   {
+    "id": "9N3X5MN0S3GQ",
+    "t": "Robo Frenzy Demo"
+   },
+   {
+    "id": "9N42B5GBB8VH",
+    "t": "The Plane Effect Demo"
+   },
+   {
+    "id": "9N4BM6QSXLRR",
+    "t": "9 Monkeys of Shaolin Demo"
+   },
+   {
+    "id": "9N4FS4147VT1",
+    "t": "ユミアのアトリエ ～追憶の錬金術士と幻創の地～ (Xbox Series X|S)"
+   },
+   {
+    "id": "9N4JGSK6C3SX",
+    "t": "Cronostase Electric Collection"
+   },
+   {
+    "id": "9N4R9QV1WF4L",
+    "t": "Arctic Awakening Demo"
+   },
+   {
+    "id": "9N5C1LP3LGMX",
+    "t": "Treetopians Demo"
+   },
+   {
+    "id": "9N5CLSS615ZW",
+    "t": "Espresso Tycoon"
+   },
+   {
+    "id": "9N5LMX3DDFM7",
+    "t": "Knightica Demo"
+   },
+   {
+    "id": "9N5MJQ6PNS23",
+    "t": "死神少女育成計画 体験版"
+   },
+   {
+    "id": "9N5MQGNK2VLF",
+    "t": "COGEN: 大鳥こはくと刻の剣・特別ミッション(体験版)"
+   },
+   {
+    "id": "9N5MVW8VZR73",
+    "t": "リンガム国の冒険酒場 ～アランと時の女神～"
+   },
+   {
+    "id": "9N5N280TJHGM",
+    "t": "Nirvana Noir"
+   },
+   {
+    "id": "9N5RVBGZDGHB",
+    "t": "Slasher: Origins Demo"
+   },
+   {
+    "id": "9N65BDN0VC3Z",
+    "t": "AeternoBlade II Demo"
+   },
+   {
+    "id": "9N65HCLLJX1P",
+    "t": "8-Bit Adventures 2 Demo"
+   },
+   {
+    "id": "9N68P6MCCT3B",
+    "t": "Charlatan Demo"
+   },
+   {
+    "id": "9N6C1SPG3S31",
+    "t": "Deep Dish Dungeon Demo"
+   },
+   {
+    "id": "9N6RDKD38WL9",
+    "t": "Pathologic 3 Demo"
+   },
+   {
+    "id": "9N6STR1KBVFM",
+    "t": "Nocturne for Cyl-Hestia DEMO"
+   },
+   {
+    "id": "9N6ZZ45KS35B",
+    "t": "Dead Reset Demo"
+   },
+   {
+    "id": "9N711G30MQBR",
+    "t": "NAPE RETROVERSE COLLECTION"
+   },
+   {
+    "id": "9N742B4JKNQ7",
+    "t": "Rune Dice DEMO"
+   },
+   {
+    "id": "9N74G6B9G7Q2",
+    "t": "リトル ノア 楽園の後継者 スペシャルエディション"
+   },
+   {
+    "id": "9N819SQ11C2M",
+    "t": "Shroom Siege - Demo"
+   },
+   {
+    "id": "9N92VJ3VL5M2",
+    "t": "Sphere game colours demo"
+   },
+   {
+    "id": "9N93XTXCCL3Q",
+    "t": "Townseek Demo"
+   },
+   {
+    "id": "9N9RJNJCBGL7",
+    "t": "ラストキューブ"
+   },
+   {
+    "id": "9NB9CC0TSB93",
+    "t": "ライジングヘル"
+   },
+   {
+    "id": "9NBDJFJP7TK0",
+    "t": "鬼武者2 Demo"
+   },
+   {
+    "id": "9NBTHJ83MZ07",
+    "t": "Doodle God: Evolution Demo"
+   },
+   {
+    "id": "9NCFZ1S9G31B",
+    "t": "リッチマン 11"
+   },
+   {
+    "id": "9NCJGCN0QRDD",
+    "t": "Turbo Overkill Demo"
+   },
+   {
+    "id": "9ND60MT5ZB04",
+    "t": "Champion Shift Demo"
+   },
+   {
+    "id": "9ND880MF8C58",
+    "t": "Into the Slimy Mines Demo"
+   },
+   {
+    "id": "9NFHK5GSRG92",
+    "t": "Sker Ritual Demo"
+   },
+   {
+    "id": "9NFT2SV0WV8C",
+    "t": "ZombMe (Demo)"
+   },
+   {
+    "id": "9NHRXZ3CH8MV",
+    "t": "Sail Forth Demo"
+   },
+   {
+    "id": "9NJ4ZTQC8MLT",
+    "t": "Puzzledorf - Demo"
+   },
+   {
+    "id": "9NJJ8K0FX9G9",
+    "t": "リターン・オブ・ダブルドラゴン"
+   },
+   {
+    "id": "9NJRMZF02Q6X",
+    "t": "The Séance of Blake Manor Demo"
+   },
+   {
+    "id": "9NJTW5R17P44",
+    "t": "Cardaclysm: Shards of the Four Demo"
+   },
+   {
+    "id": "9NJX2P43TZT0",
+    "t": "ルバート：オリジナル・コンプレックス"
+   },
+   {
+    "id": "9NK8XR0BGLKR",
+    "t": "Cards We're Dealt Demo"
+   },
+   {
+    "id": "9NKK55QGMN9D",
+    "t": "Vernal Edge"
+   },
+   {
+    "id": "9NKT0RW9JC2T",
+    "t": "Road to Guangdong Demo"
+   },
+   {
+    "id": "9NKWBXSHNR2R",
+    "t": "Bloomtown: A Different Story Demo"
+   },
+   {
+    "id": "9NKX7W43DP0Q",
+    "t": "Metamorphosis Demo"
+   },
+   {
+    "id": "9NLNT7RD9BFP",
+    "t": "Virtua Fighter 5 R.E.V.O. World Stage 体験版"
+   },
+   {
+    "id": "9NMP5W8DFHQV",
+    "t": "Book of Adventum Demo"
+   },
+   {
+    "id": "9NMRW4WS64KR",
+    "t": "君、勉強を邪魔しないでください 体験版"
+   },
+   {
+    "id": "9NMWK8ZC2NMP",
+    "t": "Brews & Bastards Demo"
+   },
+   {
+    "id": "9NN0PNPTV55F",
+    "t": "Plunder Panic Demo"
+   },
+   {
+    "id": "9NNC01XM23NC",
+    "t": "Warhammer Survivors Demo"
+   },
+   {
+    "id": "9NNZJ389GSW2",
+    "t": "リサーチアンドデストロイ"
+   },
+   {
+    "id": "9NP5702TGZTX",
+    "t": "Commandos 3 - HD Remaster"
+   },
+   {
+    "id": "9NPJ8SSHHFBZ",
+    "t": "41 Hours"
+   },
+   {
+    "id": "9NPZHQH1TT23",
+    "t": "ライフ イズ ストレンジ ダブルエクスポージャー"
+   },
+   {
+    "id": "9NRCXGNW2LHT",
+    "t": "ヤッピーの嘆き"
+   },
+   {
+    "id": "9NRF73W8983F",
+    "t": "NITRO GEN OMEGA Demo"
+   },
+   {
+    "id": "9NRM7W6QXJC8",
+    "t": "Promenade - Demo"
+   },
+   {
+    "id": "9NRX0QQB75PW",
+    "t": "IIN"
+   },
+   {
+    "id": "9NS027TDJMXP",
+    "t": "リスク・オブ・レイン 2 + サバイバーズ・オブ・ザ・ボイド"
+   },
+   {
+    "id": "9NS84HCWZD8B",
+    "t": "ライズ オブ ネイション:Extended Edition"
+   },
+   {
+    "id": "9NSMHLWZ8SH5",
+    "t": "ルインバース"
+   },
+   {
+    "id": "9NT41Z91N5N4",
+    "t": "Astronite - Demo"
+   },
+   {
+    "id": "9NTD69NZHF64",
+    "t": "Klang 2 DEMO"
+   },
+   {
+    "id": "9NV5VZ21HDT3",
+    "t": "Shukuchi Ninja"
+   },
+   {
+    "id": "9NV98JFG0LKV",
+    "t": "ルインドキング：リーグ・オブ・レジェンド ストーリー™ - デラックスエディション"
+   },
+   {
+    "id": "9NVSXRH146JQ",
+    "t": "Fields of Forces Demo"
+   },
+   {
+    "id": "9NW0HVLB2GNG",
+    "t": "リトルタウンヒーロー"
+   },
+   {
+    "id": "9NW52T6GNFW9",
+    "t": "Screamer - Demo"
+   },
+   {
+    "id": "9NW6G300NLHQ",
+    "t": "Star Ores Inc. Demo"
+   },
+   {
+    "id": "9NWNC1NPWXCQ",
+    "t": "The Holy Gosh Darn Demo"
+   },
+   {
+    "id": "9NX06WLKD71J",
+    "t": "ScourgeBringer (demo)"
+   },
+   {
+    "id": "9NXG9BKRWS9L",
+    "t": "Across the Obelisk - Demo"
+   },
+   {
+    "id": "9NXM6K0WF0X2",
+    "t": "ルインドキング：リーグ・オブ・レジェンド ストーリー™"
+   },
+   {
+    "id": "9NXMFM3BSWGW",
+    "t": "Smash it Wild: Demo"
+   },
+   {
+    "id": "9NXR1Z0DDZP7",
+    "t": "REPLAY BOYS Demo"
+   },
+   {
+    "id": "9NZ3JL7619XM",
+    "t": "Canvas of Thoughts Demo"
+   },
+   {
+    "id": "9NZ702Q3GGHX",
+    "t": "M.A.D. Cows"
+   },
+   {
+    "id": "9NZ9ZVQKN1S8",
+    "t": "ライク・ノー・アザー"
+   },
+   {
+    "id": "9NZDPQ87CKNB",
+    "t": "Kusan: City of Wolves Demo"
+   },
+   {
+    "id": "9NZL2F7LMB9Z",
+    "t": "リモース・ザ・リスト (Remorse: The List)"
+   },
+   {
+    "id": "9NZSD35C45GS",
+    "t": "リラックスしてらんない"
+   },
+   {
+    "id": "9NZW0BX211RF",
+    "t": "ユウコとアクマの脅威"
+   },
+   {
+    "id": "9NZXZQRTN2MM",
+    "t": "Stellar Strike Demo"
+   },
+   {
+    "id": "9P04SDHXRL0D",
+    "t": "ペルソナ３ リロード DEMO"
+   },
+   {
+    "id": "9P0FZ4WW0P3D",
+    "t": "ライズ・オブ・ザ・サード・パワー"
+   },
+   {
+    "id": "9P0PJRTFG6G5",
+    "t": "ランドナマ (Landnama)"
+   },
+   {
+    "id": "9P18MPM5M4KF",
+    "t": "ZJ the Ball Demo"
+   },
+   {
+    "id": "9P19970DHLJZ",
+    "t": "Arietta of Spirits - Demo"
+   },
+   {
+    "id": "9P1LXQ0FBSX8",
+    "t": "Date Z Demo"
+   },
+   {
+    "id": "9P1RHDKBN6QC",
+    "t": "Commandos 2 - HD Remaster"
+   },
+   {
+    "id": "9P1VFG6SZ7SX",
+    "t": "Baptiste Demo"
+   },
+   {
+    "id": "9P238KS9PCR9",
+    "t": "Copycat Demo"
+   },
+   {
+    "id": "9P25D0TVL4LS",
+    "t": "Epic World Demo"
+   },
+   {
+    "id": "9P2D13NKC0W3",
+    "t": "DIRT 5 Year One Edition"
+   },
+   {
+    "id": "9P2W72XG20S5",
+    "t": "Pizza Possum"
+   },
+   {
+    "id": "9P3C75F2S5TF",
+    "t": "『Fable』デジタルアートブック&サウンドトラック"
+   },
+   {
+    "id": "9P3PL76N0KWZ",
+    "t": "ラッシュ：ディズニー/ピクサー アドベンチャー"
+   },
+   {
+    "id": "9P4C3B1W59Q9",
+    "t": "Final Apex Demo"
+   },
+   {
+    "id": "9P4Z19LZVPKN",
+    "t": "ライフ イズ ストレンジ ダブルエクスポージャー デラックスエディション"
+   },
+   {
+    "id": "9P512DQFJ621",
+    "t": "ライフ イズ ストレンジ ダブルエクスポージャー アルティメットエディション"
+   },
+   {
+    "id": "9P5957NJSGHD",
+    "t": "バックビート体験版"
+   },
+   {
+    "id": "9P5JNMBGQQ77",
+    "t": "Dynacat (Demo)"
+   },
+   {
+    "id": "9P5MXTPTV7B7",
+    "t": "Demon Turf Demo"
+   },
+   {
+    "id": "9P65PKPBTQ6D",
+    "t": "Echo Generation 2 Demo"
+   },
+   {
+    "id": "9P6C4ZF08J9Z",
+    "t": "Adventures of a Cat In Space Demo"
+   },
+   {
+    "id": "9P6PXDC2SXVR",
+    "t": "Little Big Workshop"
+   },
+   {
+    "id": "9P6QBWDW9JCP",
+    "t": "Brocula Demo"
+   },
+   {
+    "id": "9P6QGPD0Z2W5",
+    "t": "Richman10(Demo)"
+   },
+   {
+    "id": "9P6TP65KZX19",
+    "t": "Empire in Decay Demo"
+   },
+   {
+    "id": "9P6ZKM2KSSHC",
+    "t": "Mass Effect™ Legendary Edition"
+   },
+   {
+    "id": "9P71LKQCK7V2",
+    "t": "Star Trek: Voyager - Across the Unknown Demo"
+   },
+   {
+    "id": "9P8Q7PTS799N",
+    "t": "Tools Up! Demo"
+   },
+   {
+    "id": "9P8WGF60KT6V",
+    "t": "戦場のフーガ 体験版"
+   },
+   {
+    "id": "9P9JLD62B12B",
+    "t": "Worshippers of Cthulhu Demo"
+   },
+   {
+    "id": "9P9PMS0LK2RK",
+    "t": "House Fighters: Total Mess Demo"
+   },
+   {
+    "id": "9P9WFJ771J26",
+    "t": "Smart Moves Bundle"
+   },
+   {
+    "id": "9PB301R051CQ",
+    "t": "リーグ・オブ・レジェンド"
+   },
+   {
+    "id": "9PBL9JZ0SCSS",
+    "t": "Polyfury Demo"
+   },
+   {
+    "id": "9PCHPR88N388",
+    "t": "Perennial Order - Demo"
+   },
+   {
+    "id": "9PCS36FCPW1W",
+    "t": "Hookbots"
+   },
+   {
+    "id": "9PFWXGDG40QB",
+    "t": "Infinite Survival (Land / Sea / Space) Demo"
+   },
+   {
+    "id": "9PG4H899ZDC4",
+    "t": "リトル ノア 楽園の後継者"
+   },
+   {
+    "id": "9PGDPVCRD0DT",
+    "t": "Soulstone Survivors Demo"
+   },
+   {
+    "id": "9PGPPZW59JB8",
+    "t": "Yooka-Laylee and the Impossible Lair"
+   },
+   {
+    "id": "9PH4JZ6KST81",
+    "t": "Tinykin Demo"
+   },
+   {
+    "id": "9PHS893TVS24",
+    "t": "ラヴクラフトセット"
+   },
+   {
+    "id": "9PHX8ZDKSK5J",
+    "t": "Smart Moves 2"
+   },
+   {
+    "id": "9PJ2892FZB1T",
+    "t": "Lootbound Demo"
+   },
+   {
+    "id": "9PJ2SZPXZK8Q",
+    "t": "「蟻の帝国――Empire of the Ants」- DEMO"
+   },
+   {
+    "id": "9PJLNG7448C6",
+    "t": "ラビッツ：パーティー・オブ・レジェンド"
+   },
+   {
+    "id": "9PJVW53F3FCH",
+    "t": "Slopecrashers Demo"
+   },
+   {
+    "id": "9PK6493TR17F",
+    "t": "リードオンリーメモリーズ: ニューロダイバー"
+   },
+   {
+    "id": "9PKMCV16C1N2",
+    "t": "ラーヴァとサイクロプスの呪い"
+   },
+   {
+    "id": "9PL1R619TGHR",
+    "t": "リバーシティガールズ 1, 2, Zero バンドル"
+   },
+   {
+    "id": "9PL8S8WJZ1LF",
+    "t": "ユニコーンオーバーロード"
+   },
+   {
+    "id": "9PLF73SS7M6J",
+    "t": "ラビッツ：パーティー・オブ・レジェンド"
+   },
+   {
+    "id": "9PLPVSHR72L2",
+    "t": "Fragmented time (DEMO)"
+   },
+   {
+    "id": "9PLVRT20PZJL",
+    "t": "ゴリ: カドリー カーネイジ Demo"
+   },
+   {
+    "id": "9PM7GG98G5VP",
+    "t": "Relic Hunters Legend Demo"
+   },
+   {
+    "id": "9PMJH5302J16",
+    "t": "不思議な林中漫遊 Demo"
+   },
+   {
+    "id": "9PN1T21FCGDH",
+    "t": "KEJORA DEMO"
+   },
+   {
+    "id": "9PND55VQWRHL",
+    "t": "Angry Video Game Nerd 8-bit 体験版"
+   },
+   {
+    "id": "9PNDHL5CFP8C",
+    "t": "Gold Mining Simulator 2 Demo"
+   },
+   {
+    "id": "9PNXSWMQV60V",
+    "t": "Stickventure Fighter Fury Demo"
+   },
+   {
+    "id": "9PNXV84C0T2H",
+    "t": "Little Nightmares II DEMO"
+   },
+   {
+    "id": "9PP6WGJ0J0FX",
+    "t": "STRANGER OF PARADISE FINAL FANTASY ORIGIN DEMO VERSION"
+   },
+   {
+    "id": "9PPQWZHTCC63",
+    "t": "Torchlight II Demo"
+   },
+   {
+    "id": "BNVQ3TXZ3JH4",
+    "t": "ルミネス リマスター"
+   },
+   {
+    "id": "BQ6JXPPTLBKK",
+    "t": "リバーシクエスト"
+   },
+   {
+    "id": "BWJSL0D2PT61",
+    "t": "ライバル・メガガン"
+   },
+   {
+    "id": "BX7XFZ51XTW8",
+    "t": "ララ・クロフト: GoL"
+   },
+   {
+    "id": "BZB7PMR2N4WG",
+    "t": "Joust"
+   },
+   {
+    "id": "C0BBTP2979PF",
+    "t": "リーサルリーグ"
+   },
+   {
+    "id": "C2V3M3TVJSVB",
+    "t": "AeternoBlade"
+   },
+   {
+    "id": "C3553MB4P5TT",
+    "t": "ララ・クロフト アンド テンプル オブ オシリス"
+   },
+   {
+    "id": "C41M2F4NWB2S",
+    "t": "Gorogoa"
+   },
+   {
+    "id": "C59P7FDT7GHV",
+    "t": "Steel Rain X"
+   }
+  ],
+  "store": 17902
+ }
+]
