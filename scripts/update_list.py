@@ -94,7 +94,12 @@ print("demos added:", nd, flush=True)
 
 # 2. サブスク（一覧の情報に含まれないものを補う）
 for sid, name in PASS.items():
-    ids = browse_ids({"IncludedInSubscription": {"id": "IncludedInSubscription", "choices": [{"id": sid}]}}, "hakosearchSub")
+    # 2026-12-19：一覧の壊れたページに当たって止まることがある。止まったらそのプランは前回の印を残す（外れたことにしない）
+    try:
+        ids = browse_ids({"IncludedInSubscription": {"id": "IncludedInSubscription", "choices": [{"id": sid}]}}, "hakosearchSub")
+    except RuntimeError as e:
+        ids = {i for i, r in cat.items() if name in (r.get("gp") or [])}
+        print(f"sub {name} stopped: {e} -> 前回の {len(ids)} 本を使う", flush=True)
     for i in ids:
         if i in fresh and name not in fresh[i]["gp"]:
             fresh[i]["gp"] = sorted(fresh[i]["gp"] + [name], key=ORDER.index)
@@ -118,7 +123,11 @@ for sid, tiers in LEAVING.items():
     print("leaving soon:", len(ids), flush=True)
 
 # 3. Play Anywhere 対応
-xpa = browse_ids({"PlayWith": {"id": "PlayWith", "choices": [{"id": "XboxPlayAnywhere"}]}}, "hakosearchXPA")
+try:
+    xpa = browse_ids({"PlayWith": {"id": "PlayWith", "choices": [{"id": "XboxPlayAnywhere"}]}}, "hakosearchXPA")
+except RuntimeError as e:  # 止まったら前回の対応を残す（2026-12-19）
+    xpa = {i for i, r in cat.items() if r.get("xpa")}
+    print("play anywhere stopped:", e, "-> 前回の", len(xpa), "本を使う", flush=True)
 for i in xpa:
     if i in fresh:
         fresh[i]["xpa"] = 1
@@ -128,12 +137,15 @@ print("play anywhere:", len(xpa), flush=True)
 en_old = {k: v["e"] for k, v in cat.items() if v.get("e")}
 if meta.get("en_at", "") <= today(-7):
     en = {}
-    for ps, ch in browse(loc="en-US", tag="hakosearchEn"):
-        for p in ps:
-            en[p["productId"]] = p.get("title") or ""
-    print("en-US titles:", len(en), flush=True)
-    en_old = {i: t for i, t in en.items() if t}
-    meta["en_at"] = T
+    try:
+        for ps, ch in browse(loc="en-US", tag="hakosearchEn"):
+            for p in ps:
+                en[p["productId"]] = p.get("title") or ""
+        print("en-US titles:", len(en), flush=True)
+        en_old = {i: t for i, t in en.items() if t}
+        meta["en_at"] = T
+    except RuntimeError as e:  # 止まったら前回の英語名のまま、次の回にやり直す（2026-12-19）
+        print("en-US stopped:", e, flush=True)
 for i, r in fresh.items():
     e = en_old.get(i)
     if e and e.strip().lower() != r["t"].strip().lower():

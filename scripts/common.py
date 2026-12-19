@@ -130,9 +130,9 @@ def search(query, loc="ja-JP", tag="hakodigSearch", max_pages=60):
             return
 
 
-def browse_ids(filters, tag):
+def browse_ids(filters, tag, tries=6):
     ids = set()
-    for ps, ch in browse(filters, tag=tag):
+    for ps, ch in browse(filters, tag=tag, tries=tries):
         ids.update(p["productId"] for p in ch.get("products") or [])
     return ids
 
