@@ -150,6 +150,16 @@ for i, old in cat.items():
     miss = old.get("miss", 0) + 1
     if miss <= 14:
         fresh[i] = dict(old, miss=miss)
+# 一覧が途中で止まった回は、この回に取れなかった作品を記録する（2026-12-19 ナヴェさんの指示「読み取れないページはスキップしていい、
+# スキップしたゲームと記録は残しておいて」）。data/list_skipped.json に最新30回分。取れなかった作品はストアから消えた作品と区別できないので、
+# この回で新しく見つからなくなった作品（前回は一覧にあった＝miss が1になった）を記録する
+if not done:
+    sk = [{"id": i, "t": r["t"]} for i, r in fresh.items() if r.get("miss") == 1]
+    log = load_json("list_skipped.json", [])
+    log.insert(0, {"at": jst_now().strftime("%Y-%m-%d %H:%M"), "got": len(fresh) - sum(1 for r in fresh.values() if r.get("miss")),
+                   "store": total, "skipped": sk})
+    save_json("list_skipped.json", log[:30])
+    print(f"list skipped: {len(sk)} items ->", ", ".join(x["t"] for x in sk[:30]), flush=True)
 for i, r in fresh.items():
     if i not in cat:
         r["new"] = T  # ハコサーチに登録された日
