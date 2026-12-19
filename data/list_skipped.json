@@ -1,5 +1,536 @@
 [
  {
+  "at": "2026-12-19 17:24",
+  "got": 16059,
+  "skipped": [
+   {
+    "id": "9MSPCTN183CS",
+    "t": "モンスターハンターライズ ＋ サンブレイク ダブルデラックスセット"
+   },
+   {
+    "id": "9MSSD8QL1ZDV",
+    "t": "Cricket: Jae's Really Peculiar Game (Demo)"
+   },
+   {
+    "id": "9MTHCR4ML8FF",
+    "t": "Super Kids Racing : Remastered Demo"
+   },
+   {
+    "id": "9MTZBS6PF8MS",
+    "t": "South of the Circle"
+   },
+   {
+    "id": "9MV584GV5029",
+    "t": "SCARLET NEXUS Story Demo"
+   },
+   {
+    "id": "9MVKQCV62RPX",
+    "t": "Antipole DX Demo"
+   },
+   {
+    "id": "9MVWKRPBJJSX",
+    "t": "Luxury Garden Bundle"
+   },
+   {
+    "id": "9MVX23XM94RW",
+    "t": "3D Don't Die Mr. Robot (Demo)"
+   },
+   {
+    "id": "9MVZ2X0V5PF1",
+    "t": "Next of Kin: Epiphany - DEMO"
+   },
+   {
+    "id": "9MW8VBXXK4WH",
+    "t": "Dungeon Scavenger Inferno Demo"
+   },
+   {
+    "id": "9MWBLPT502CF",
+    "t": "Disneyland Adventures Demo"
+   },
+   {
+    "id": "9MWJSQ9TJP3W",
+    "t": "Space Tail: Definitive Edition - Demo"
+   },
+   {
+    "id": "9MWJWFSG7ZWW",
+    "t": "Mori Carta demo"
+   },
+   {
+    "id": "9MWX64PH5DT1",
+    "t": "BIOHAZARD RE:2 R.P.D. Demo"
+   },
+   {
+    "id": "9MX6HCVG33DX",
+    "t": "Little Bear"
+   },
+   {
+    "id": "9MXCR3KPFQNM",
+    "t": "Gloomy Eyes Demo"
+   },
+   {
+    "id": "9MXTM83V6ZPX",
+    "t": "Street Race Kings Demo - Xbox Series S | X"
+   },
+   {
+    "id": "9MZF6VBB6S6L",
+    "t": "BeeFense BeeMastered"
+   },
+   {
+    "id": "9N007M534N8N",
+    "t": "Little Kite Demo"
+   },
+   {
+    "id": "9N0QTBVD83KV",
+    "t": "Boxville 2 Demo"
+   },
+   {
+    "id": "9N12GPXL4KKL",
+    "t": "ファイナルファンタジーXIV - フリートライアル"
+   },
+   {
+    "id": "9N1519000H9H",
+    "t": "Let's Build a Dungeon Demo"
+   },
+   {
+    "id": "9N1GSFJG78RS",
+    "t": "Children of Zodiarcs"
+   },
+   {
+    "id": "9N1VP8WDQK4D",
+    "t": "モンスターハンターライズ"
+   },
+   {
+    "id": "9N2KHJRS3RH2",
+    "t": "Ultimate General: Civil War - Demo"
+   },
+   {
+    "id": "9N49694P815W",
+    "t": "Kids Learn Demo"
+   },
+   {
+    "id": "9N5M7ZHZ4QKP",
+    "t": "Welcome to ParadiZe - Demo"
+   },
+   {
+    "id": "9N5SCQSM2J2L",
+    "t": "Faraday Protocol - Summer Game Fest Demo"
+   },
+   {
+    "id": "9N63CQXR2F44",
+    "t": "Bermuda Survivor DEMO"
+   },
+   {
+    "id": "9N656K7FPMCW",
+    "t": "Get Packed Demo"
+   },
+   {
+    "id": "9N6LQLW3938S",
+    "t": "Tin Hearts Demo"
+   },
+   {
+    "id": "9N6X93LCN489",
+    "t": "My Time at Sandrock (Demo)"
+   },
+   {
+    "id": "9N77WSVDWQ9L",
+    "t": "Antro Demo"
+   },
+   {
+    "id": "9N863KSQ7FVR",
+    "t": "Stick Infinite Kingdom - Demo"
+   },
+   {
+    "id": "9N901FH6GWLT",
+    "t": "CALX Demo"
+   },
+   {
+    "id": "9N93V5M3TG4N",
+    "t": "Super Mega Baseball™ 4"
+   },
+   {
+    "id": "9N9FLZMM9X60",
+    "t": "Strawberry Vinegar DEMO"
+   },
+   {
+    "id": "9NB57KHJC4VV",
+    "t": "Project: Summer Ice Bowling Demo"
+   },
+   {
+    "id": "9NBDSV9M33HC",
+    "t": "Hell of Fear: Mind Breach Demo"
+   },
+   {
+    "id": "9NBM981DLRQ2",
+    "t": "Project: Summer Ice (Demo Version)"
+   },
+   {
+    "id": "9NBSZ29Q9DJM",
+    "t": "ANNIE:Last Hope Demo"
+   },
+   {
+    "id": "9NC59J49GBSQ",
+    "t": "Flamecraft (フレイムクラフト）Demo"
+   },
+   {
+    "id": "9NCJKZPF30QW",
+    "t": "Cats On Duty Demo"
+   },
+   {
+    "id": "9ND3KJ1X766S",
+    "t": "Duskfade Demo"
+   },
+   {
+    "id": "9NG7X152X7H4",
+    "t": "Little Big Adventure - Twinsen's Quest - Demo"
+   },
+   {
+    "id": "9NGJ3B2PPDM8",
+    "t": "Universe For Sale WGF24 Demo"
+   },
+   {
+    "id": "9NGXJQB7RV83",
+    "t": "The Wind Road(Demo)"
+   },
+   {
+    "id": "9NH1L384LCKM",
+    "t": "Sphere Game Legendary DEMO"
+   },
+   {
+    "id": "9NHP2RNRS2DC",
+    "t": "The Unknown City (Horror Begins Now.....Episode 1) Demo"
+   },
+   {
+    "id": "9NHPQXGNQVHJ",
+    "t": "Disney Epic Mickey: Rebrushed - Demo"
+   },
+   {
+    "id": "9NJ7BMRP22JT",
+    "t": "Will of the Hope Demo"
+   },
+   {
+    "id": "9NJZVL1839VL",
+    "t": "Space Boat Demo"
+   },
+   {
+    "id": "9NK9HPZTQPPS",
+    "t": "Matchpoint - Tennis Championships | DEMO"
+   },
+   {
+    "id": "9NKC145N4NTM",
+    "t": "Pixel Gladiator"
+   },
+   {
+    "id": "9NKGS9MDLZ2S",
+    "t": "Cattle Country Demo"
+   },
+   {
+    "id": "9NKKR8Z2C60Q",
+    "t": "Unusual Findings Demo"
+   },
+   {
+    "id": "9NM33QP7X6LX",
+    "t": "Spiral Demo"
+   },
+   {
+    "id": "9NMG9ZHQ6CLQ",
+    "t": "STONKS-9800: Stock Market Simulator (Demo)"
+   },
+   {
+    "id": "9NN26LKW7FCG",
+    "t": "Iron Harvest - Deluxe Edition"
+   },
+   {
+    "id": "9NN2C0BFD5P8",
+    "t": "Booom-Slang! (GDC Demo)"
+   },
+   {
+    "id": "9NP2CNCRG18S",
+    "t": "Lost Eidolons: Veil of the Witch Demo"
+   },
+   {
+    "id": "9NP9549Z8GG1",
+    "t": "Asterix & Obelix XXL 3 - DEMO"
+   },
+   {
+    "id": "9NPHVDB4XFJP",
+    "t": "Iron Harvest"
+   },
+   {
+    "id": "9NQLC53CJH5T",
+    "t": "Let Them Come: Onslaught Demo"
+   },
+   {
+    "id": "9NQMG0FCV49C",
+    "t": "Dad's Monster House(Demo)"
+   },
+   {
+    "id": "9NRJWPLZXC3B",
+    "t": "I Want to Play the Villain! Demo"
+   },
+   {
+    "id": "9NS25P0PZRH7",
+    "t": "KINGDOM HEARTS Melody of Memory DEMO Version (Japan)"
+   },
+   {
+    "id": "9NT00XXX5J1J",
+    "t": "Hazard Levels Demo"
+   },
+   {
+    "id": "9NT218VZG9DH",
+    "t": "Grid Force - Mask of the Goddess Demo"
+   },
+   {
+    "id": "9NTJXXL8BT7P",
+    "t": "The Night of the Rabbit Demo"
+   },
+   {
+    "id": "9NV4V2K3Z8P7",
+    "t": "Yet Another Zombie Survivors Demo"
+   },
+   {
+    "id": "9NW2P3706GND",
+    "t": "Jurnal Risa : Dark Destiny Demo"
+   },
+   {
+    "id": "9NWQNC40ZHSV",
+    "t": "Born Of Bread Demo"
+   },
+   {
+    "id": "9NWZ0JMJRNN0",
+    "t": "Yooka-Replaylee Demo"
+   },
+   {
+    "id": "9NXC32B64LS5",
+    "t": "Spooker Demo"
+   },
+   {
+    "id": "9NXKBK66XZPP",
+    "t": "Beacon of Neyda Demo"
+   },
+   {
+    "id": "9NXZVMPH0XCP",
+    "t": "SOUTH PARK: SNOW DAY! Digital Deluxe"
+   },
+   {
+    "id": "9NZ35G3WCZBV",
+    "t": "Dolmen"
+   },
+   {
+    "id": "9NZL72PLDH2H",
+    "t": "Ephemeral Tale [demo]"
+   },
+   {
+    "id": "9P0J3NS43P6B",
+    "t": "Space Otter Charlie Demo"
+   },
+   {
+    "id": "9P1CLCNBX0PN",
+    "t": "Castle on the Coast DEMO"
+   },
+   {
+    "id": "9P1FMS2B4SS6",
+    "t": "Nightmare Circus Demo"
+   },
+   {
+    "id": "9P1K4FCX2SB9",
+    "t": "モンスターハンターライズ デラックスエディション"
+   },
+   {
+    "id": "9P1M4JSN183S",
+    "t": "Order Automatica Demo"
+   },
+   {
+    "id": "9P1TF3SQZDF4",
+    "t": "Space Invaders Dot Matrix Special Demo"
+   },
+   {
+    "id": "9P22TPLQHXWZ",
+    "t": "Wo Long: Fallen Dynasty Complete Edition Demo"
+   },
+   {
+    "id": "9P2XV0LW4H0P",
+    "t": "BROK: The Brawl Bar DEMO"
+   },
+   {
+    "id": "9P3DPVW94P0G",
+    "t": "Juiced Fruit Racing Demo"
+   },
+   {
+    "id": "9P3FL1TS5W45",
+    "t": "Eden Genesis Demo"
+   },
+   {
+    "id": "9P45F3G6GXG9",
+    "t": "祇（くにつがみ）：Path of the Goddess - Demo"
+   },
+   {
+    "id": "9P45R27CRB1H",
+    "t": "Biped 2 DEMO"
+   },
+   {
+    "id": "9P4FW2RC08ZV",
+    "t": "Catch Flex Demo"
+   },
+   {
+    "id": "9P4TFF5PJGGW",
+    "t": "Cube of the death DEMO"
+   },
+   {
+    "id": "9P50Q8V2S91R",
+    "t": "Apolune 2 Demo"
+   },
+   {
+    "id": "9P58G31CLK43",
+    "t": "Whacking Hell! Demo"
+   },
+   {
+    "id": "9P5SR6VKRGRF",
+    "t": "Hypnospace Outlaw Demo"
+   },
+   {
+    "id": "9P5V25SV9NV3",
+    "t": "Children of Silentown"
+   },
+   {
+    "id": "9P6JZF64DLC0",
+    "t": "Nubarron: The adventure of an unlucky gnome"
+   },
+   {
+    "id": "9P6RJRH64431",
+    "t": "Deathtrap Dungeon: The Golden Room Demo"
+   },
+   {
+    "id": "9P7FMTRK4NQB",
+    "t": "High On Life 2 - Demo"
+   },
+   {
+    "id": "9P98F13B6R4W",
+    "t": "Nummels Demo"
+   },
+   {
+    "id": "9P9N53HS5D6X",
+    "t": "Pieced Together Demo"
+   },
+   {
+    "id": "9PB66J0G23SM",
+    "t": "Commandos 3 - HD Remaster | DEMO"
+   },
+   {
+    "id": "9PBGPMC1B8WT",
+    "t": "Harmony: The Fall of Reverie - Demo"
+   },
+   {
+    "id": "9PBMCRTFM7PL",
+    "t": "Cell Scientists: Beyond Demo Version SGD23"
+   },
+   {
+    "id": "9PBNX8LB02JK",
+    "t": "Button City SG-Demo"
+   },
+   {
+    "id": "9PC4B5NKR4DG",
+    "t": "Tenebris Somnia Demo"
+   },
+   {
+    "id": "9PDQKKZDKSD7",
+    "t": "Seed of Heroes Demo"
+   },
+   {
+    "id": "9PDR3HX0WCD4",
+    "t": "Curved Space Demo"
+   },
+   {
+    "id": "9PFW5L5K678V",
+    "t": "RollCats Demo"
+   },
+   {
+    "id": "9PJCFT85VFGM",
+    "t": "Metal Mind Demo"
+   },
+   {
+    "id": "9PJD7T6MS6K7",
+    "t": "FINAL FANTASY VII REBIRTH DEMO"
+   },
+   {
+    "id": "9PJN16LJZ41M",
+    "t": "モンスターハンターライズ ＋ サンブレイク セット"
+   },
+   {
+    "id": "9PK8XVHMTRBJ",
+    "t": "【体験版】真・三國無双８ Empires"
+   },
+   {
+    "id": "9PKCMP47G1DC",
+    "t": "Potion Permit: Complete Edition"
+   },
+   {
+    "id": "9PKXGRWS6FDD",
+    "t": "Iron Harvest Complete Edition"
+   },
+   {
+    "id": "9PMS6XF9XWH3",
+    "t": "NIMRODS Demo"
+   },
+   {
+    "id": "9PN2Q643P2Z0",
+    "t": "SOUTH PARK: SNOW DAY!"
+   },
+   {
+    "id": "9PN4KHN2GK5W",
+    "t": "Punch Club 2 Demo"
+   },
+   {
+    "id": "9PP17CV94LXQ",
+    "t": "Farlands Demo"
+   },
+   {
+    "id": "9PP5L9R9G7N7",
+    "t": "Tankalot Special Demo"
+   },
+   {
+    "id": "BNG91PT95LQN",
+    "t": "モンスターハンター：ワールド"
+   },
+   {
+    "id": "BNS4NCFZJDB0",
+    "t": "モンスターハンターワールド：アイスボーン マスターエディション"
+   },
+   {
+    "id": "BQ15HGTF5C1Z",
+    "t": "Devil May Cry 5 Demo"
+   },
+   {
+    "id": "BRL4TWKNVT82",
+    "t": "モンスターワールドコレクション"
+   },
+   {
+    "id": "BTHQ42GWNT93",
+    "t": "モンスターハンターワールド：アイスボーン マスターエディション デジタルデラックス"
+   },
+   {
+    "id": "BVJLKDG2TX8H",
+    "t": "Overcooked! 2"
+   },
+   {
+    "id": "C042M8GWKS34",
+    "t": "Stacking"
+   },
+   {
+    "id": "C24SVX28PNWM",
+    "t": "Fallout 4: Game of the Year Edition"
+   },
+   {
+    "id": "C4PCN1CK76MR",
+    "t": "モンスターボーイ 呪われた王国"
+   },
+   {
+    "id": "C51G7H652V06",
+    "t": "真・三國無双７ Empires エディットモード体験版"
+   }
+  ],
+  "store": 17919
+ },
+ {
   "at": "2026-12-19 12:22",
   "got": 16052,
   "skipped": [
