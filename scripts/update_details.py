@@ -19,6 +19,10 @@ missing = [i for i in cat if i not in det]
 first = [i for i in missing if (cat[i].get("d") or "9999") >= recent]
 rest = sorted((i for i in missing if (cat[i].get("d") or "9999") < recent), key=lambda i: cat[i].get("d") or "", reverse=True)
 refresh = [i for i, r in det.items() if i in cat and (cat[i].get("d") or "9999") >= today(-14) and r.get("at", "") <= week_ago]
+# 発売の前後3日の作品は毎日取り直す（発売直前に日本語などの対応言語が増えることがある。2026-12-23 ナヴェさんの指摘：
+# Warhounds（12/24発売）が日本語対応になったのに、12/21 の確認のまま週1回の取り直しを待っていた）
+refresh += [i for i, r in det.items() if i in cat and today(-3) <= (cat[i].get("d") or "")[:10] <= today(3)
+            and r.get("at", "") < today() and i not in refresh]
 # 新しく載った・アプリの日付が近いのに、ストアの一覧に発売日も価格もない作品は、毎回ページを見に行く
 # （一覧に日付がなくてもページには発売日時が入っていることがある。予告なしの配信を早く発売中にするため）
 fs, app = load_json("first_seen.json", {}), load_json("release_dates.json", {})
