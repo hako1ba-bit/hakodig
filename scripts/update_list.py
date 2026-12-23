@@ -151,17 +151,35 @@ for i, r in fresh.items():
     if e and e.strip().lower() != r["t"].strip().lower():
         r["e"] = e
 
-# 5. 一覧から消えた作品は、14日続けて見つからなければ削除
+# 5. 一覧から消えた作品は、見つからなくなった日（gone）から14日たったら、ストアページを確かめて消す（2026-12-23 直す）。
+# それまでは更新の回数（miss）で14回＝1日2回の更新で約7日で消していた。Die in the Dungeon（12/24 23:00 発売）のように
+# ストアの一覧に載らない作品もあるので、消す前にページを見て、入手できる作品・これから発売の作品・ページが読めないときは残す
 partial = len(fresh) < 0.8 * len(cat)
+checked, kept, dropped = 0, [], []
 for i, old in cat.items():
     if i in fresh:
         continue
     if partial:
         fresh[i] = old
         continue
-    miss = old.get("miss", 0) + 1
-    if miss <= 14:
-        fresh[i] = dict(old, miss=miss)
+    r = dict(old, miss=old.get("miss", 0) + 1)
+    r.setdefault("gone", today())
+    if r["gone"] > today(-14):
+        fresh[i] = r
+        continue
+    if checked >= 150:  # 1回にページを見に行くのは150本まで（残りは消さずに次の回）
+        fresh[i] = r
+        continue
+    checked += 1
+    stt = store_status(i)
+    time.sleep(1)
+    if stt == "gone":
+        dropped.append(r["t"])
+    else:
+        fresh[i] = r
+        kept.append(f"{r['t']}（{stt}）")
+if kept or dropped:
+    print(f"一覧から消えて14日：残す {len(kept)} 本", "、".join(kept[:10]), f"／消す {len(dropped)} 本", "、".join(dropped[:10]), flush=True)
 # 一覧が途中で止まった回は、この回に取れなかった作品を記録する（2026-12-19 ナヴェさんの指示「読み取れないページはスキップしていい、
 # スキップしたゲームと記録は残しておいて」）。data/list_skipped.json に最新30回分。取れなかった作品はストアから消えた作品と区別できないので、
 # この回で新しく見つからなくなった作品（前回は一覧にあった＝miss が1になった）を記録する

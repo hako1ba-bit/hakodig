@@ -165,6 +165,33 @@ def preloaded(html):
     return None
 
 
+def store_status(gid):
+    """ストアページで作品がまだあるかを確かめる（一覧から消えた作品を消す前に使う。2026-12-23）
+    available＝入手できる（購入・無料入手などの操作がある） / upcoming＝これから発売 / gone＝ページがない・販売がない /
+    unknown＝読めなかった（消さない）"""
+    try:
+        html = http(STORE.format(loc="ja-JP", id=gid), tries=3).decode("utf-8", "replace")
+    except urllib.error.HTTPError:
+        return "gone"  # 404
+    except RuntimeError:
+        return "unknown"
+    st = preloaded(html)
+    if not st:
+        return "unknown"
+    prods = st.get("core2", {}).get("products", {}) or {}
+    p = (prods.get("productSummaries") or {}).get(gid)
+    if not p:
+        return "gone"
+    for sku in ((prods.get("availabilitySummaries") or {}).get(gid) or {}).values():
+        for a in (sku or {}).values():
+            if {"Purchase", "Download", "Redeem", "Preorder"} & set(a.get("actions") or []):
+                return "available"
+    d, _ = jst_release(p.get("releaseDate"))
+    if d and d >= today():
+        return "upcoming"
+    return "gone"
+
+
 def load_jsonl(name):
     d, p = {}, os.path.join(DATA, name)
     if os.path.exists(p):
