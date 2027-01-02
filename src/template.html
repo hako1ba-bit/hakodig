@@ -485,6 +485,9 @@ function priceOf(g){
 function group(RAW){
   const map = new Map();
   for (const g of RAW){
+    // ストアに発売日がなく、アプリの日付（過ぎて30日以内）だけの発売予定の作品は、その日時を過ぎたら「発売日未定」として出す（2027-01-02 ナヴェさんの決定。
+    // 例：Bad Magpie・Echoes of Dread）。発売中・発売予定の判定は変えない（ad に元の日付を残す）。ストアに発売日が入れば、その日付で出る
+    if (!g.rl && !g.sd && !g.gd && !g.gp.length && g.d && g.d >= APP_WAIT && (g.d + " " + (g.rt || "00:00")) <= new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ")){ g.ad = g.d; g.d = null; delete g.rt; }
     const m = g.t.match(SUFFIX);
     const base = m ? g.t.replace(SUFFIX, "") : g.t;
     const key = base.toLowerCase() + "|" + (g.pub||"").trim().toLowerCase();
@@ -697,6 +700,7 @@ function card(g){
     ? g.versions.map((v, i) => `<a class="btn ${i ? "alt" : ""}" href="${store(v.id)}" target="_blank" rel="noopener">${v.label}版${vprice(v)}をストアで見る</a>`).join("")
     : `<a class="btn" href="${store(g.id)}" target="_blank" rel="noopener">公式ストアで見る</a>`;
   const detail = open ? `<div class="detail" id="detail-${g.id}">
+      ${g.versions.some(v => v.raw.ad) ? `<p class="gu">※Xboxアプリの予定日（${fmtDate(g.versions.find(v => v.raw.ad).raw.ad)}）を過ぎましたが、ストアにまだ発売日・価格が出ていないため「発売日未定」にしています。</p>` : ""}
       ${g.versions.some(v => v.raw.gu) ? `<p class="gu">※ストアのデータではゲームパスへの追加予定が入っていますが、まだ公式発表（Xbox Wire）で確認できていない情報です。参考程度にご覧ください。</p>` : ""}
       ${(m => m ? `<p class="gu">${memberLabel(m.plans)}セール（${esc(m.plans)}）：<b>${yen(m.now)}</b>（通常 ${yen(m.was)} から -${m.off}%）${m.end ? `${+m.end.slice(5,7)}/${+m.end.slice(8,10)} ${m.end.slice(11).replace(/^0/, "")}まで` : ""}。会員がサインインしたストアにだけ表示される価格です。</p>` : "")(memberSale(g))}
       ${hasTrial(g) ? `<p class="gu">この作品には無料試用版があります。ストアページの「入手／無料試用版」ボタンか「…」メニューの中から手に入れられます（購入済みのアカウントでは表示されません）。</p>` : ""}
@@ -760,7 +764,7 @@ const GAMEPASS = ["Essential", "Premium", "Ultimate", "PC Game Pass"];
 const released1 = g => g.rl ? true : g.sd ? ((g.d + " " + (g.rt || "00:00")) <= NOW_JST() && (g.d < APP_WAIT || g.pr != null || g.gp.length > 0))
   : g.gd ? g.gp.length > 0
   : (g.po && !g.gp.length) ? false  // 予約注文中で発売日がない（価格は予約の価格）→ 発売予定（build.py と同じ）
-  : (g.d && g.d >= APP_WAIT && !g.gp.length) ? false  // サブスクで遊べる作品は、アプリの日付を待たず発売中（build.py と同じ）
+  : ((g.d || g.ad) >= APP_WAIT && !g.gp.length) ? false  // サブスクで遊べる作品は、アプリの日付を待たず発売中（build.py と同じ）
   : (g.gp.length > 0 || !!g.rc || !!(g.pr && g.pr[0] > 0) || PREVIEW.test(g.t) || !/^9/.test(g.id) || !!g.rs || g.pl.includes("XCloud") || !!g.big);
 // まとめたカードは、ストアに発売日がある版があればその版で判断し、なければどれか1つの版が発売中なら発売中
 const released = g => { if (!g.versions) return released1(g); const vs = g.versions.map(v => v.raw), s = vs.filter(x => x.sd); return vs.some(x => x.rl) || (s.length ? s : vs).some(released1); };
